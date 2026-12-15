@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Sổ Dự Giờ Điện Tử 5512 & 5555 - Xuất Word Chuẩn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #f1f5f9;
+            --surface-glass: rgba(255, 255, 255, 0.94);
+            --border-subtle: rgba(203, 213, 225, 0.75);
+            --accent-indigo: #3730a3;
+            --accent-emerald: #059669;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(55, 48, 163, 0.08) 0px, transparent 52%),
+                radial-gradient(at 100% 0%, rgba(5, 150, 105, 0.07) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.05) 0px, transparent 55%);
+            background-attachment: fixed;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-mono-num {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .glass-header {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 250, 252, 0.94) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 4px 24px -4px rgba(15, 23, 42, 0.06);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            box-shadow: 
+                0 10px 25px -5px rgba(15, 23, 42, 0.04),
+                0 4px 10px -2px rgba(15, 23, 42, 0.025);
+        }
+
+        .premium-input {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .premium-input:hover {
+            border-color: #94a3b8;
+        }
+        .premium-input:focus {
+            background: #ffffff;
+            border-color: #4338ca;
+            box-shadow: 0 0 0 4px rgba(67, 56, 202, 0.12);
+        }
+
+        /* Hiệu ứng sóng ghi âm giọng nói */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .recording-active {
+            animation: pulse-ring 1.5s infinite;
+            background-color: #ef4444 !important;
+            color: #ffffff !important;
+            border-color: #dc2626 !important;
+        }
+
+        /* Khung xem trước bản in A4 chuẩn hành chính */
+        .a4-paper {
+            background: #ffffff;
+            width: 100%;
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 20mm 15mm 20mm 30mm;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+            font-family: "Times New Roman", Times, serif;
+            color: #000000;
+            line-height: 1.38;
+        }
+        @media (max-width: 640px) {
+            .a4-paper {
+                padding: 14px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER ĐIỀU HƯỚNG HIỆN ĐẠI ==================== -->
+    <header class="sticky top-0 z-30 glass-header border-b border-slate-200/90">
+        <div class="h-1 w-full bg-gradient-to-r from-indigo-700 via-blue-600 to-emerald-500"></div>
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+            <!-- Brand & Trạng thái lưu -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-700 via-blue-700 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-lg shadow-indigo-700/25 ring-1 ring-white/20">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-sm sm:text-base font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-800 bg-clip-text text-transparent truncate">Sổ Dự Giờ Điện Tử 5512 & 5555</h1>
+                        <span id="headerFormBadge" class="hidden lg:inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wide bg-gradient-to-r from-indigo-50 to-blue-50 text-indigo-800 border border-indigo-200/80 shadow-xs">CV 5512 • THCS</span>
+                    </div>
+                    <p id="autoSaveStatus" class="text-[11px] text-emerald-700 font-semibold flex items-center gap-1.5 mt-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Tự động lưu nháp an toàn</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Cụm hành động Workspace -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button onclick="openHistoryDrawer()" title="Ngăn kéo Lịch sử phiếu đã lưu" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-xs transition">
+                    <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                    </svg>
+                    <span class="hidden md:inline">Lịch sử</span>
+                    <span id="historyBadge" class="px-1.5 py-0.5 bg-indigo-600 text-white text-[10px] font-mono-num rounded-full font-bold">0</span>
+                </button>
+
+                <button onclick="saveToHistory()" title="Lưu phiếu hiện tại vào kho lưu trữ" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-emerald-50/90 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-xs transition">
+                    <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                    </svg>
+                    <span class="hidden lg:inline">Lưu phiếu</span>
+                </button>
+
+                <button onclick="confirmResetForm()" title="Tạo phiếu dự giờ mới" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200/90 hover:border-rose-200 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-xs transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    <span class="hidden xl:inline">Tạo mới</span>
+                </button>
+
+                <button onclick="openPreviewModal()" class="p-2 sm:px-3.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
+                    <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                    </svg>
+                    <span class="hidden sm:inline">Xem trước</span>
+                </button>
+
+                <button onclick="exportToWord()" class="px-3.5 py-2 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-r from-indigo-700 via-blue-600 to-teal-600 hover:from-indigo-800 hover:via-blue-700 hover:to-teal-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-md shadow-indigo-600/25 transition active:scale-[0.98]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    <span>Xuất file Word</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Thanh Tab Bar phân tách 3 bước nghiệp vụ -->
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 pb-2.5">
+            <nav class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-slate-200/75 border border-slate-300/60" role="tablist">
+                <button onclick="switchTab(1)" id="tabBtn1" class="tab-btn py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-white text-indigo-800 shadow-sm ring-1 ring-indigo-500/15">
+                    <span class="w-5 h-5 rounded-lg bg-gradient-to-br from-indigo-600 to-blue-600 text-white font-mono-num text-xs flex items-center justify-center font-bold shadow-xs">1</span>
+                    <span class="truncate">Thông tin tiết dạy</span>
+                </button>
+                <button onclick="switchTab(2)" id="tabBtn2" class="tab-btn py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
+                    <span class="w-5 h-5 rounded-lg bg-slate-300/80 text-slate-700 font-mono-num text-xs flex items-center justify-center font-bold">2</span>
+                    <span class="truncate">Quan sát tiến trình</span>
+                </button>
+                <button onclick="switchTab(3)" id="tabBtn3" class="tab-btn py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
+                    <span class="w-5 h-5 rounded-lg bg-slate-300/80 text-slate-700 font-mono-num text-xs flex items-center justify-center font-bold">3</span>
+                    <span id="tab3Label" class="truncate">Đánh giá 5512</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== NỘI DUNG WORKSPACE CHÍNH ==================== -->
+    <main class="max-w-6xl w-full mx-auto px-3 sm:px-6 pt-5 pb-10 flex-1 space-y-6">
+
+        <!-- ==================== TAB 1: THÔNG TIN CHUNG ==================== -->
+        <section id="tabPanel1" class="space-y-5">
+            <div class="glass-card rounded-2xl p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Thông tin hành chính & Tiết dự giờ</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Chọn mẫu phiếu đánh giá (CV 5512, CV 5555 hoặc Chỉ đánh giá HS) và nhập thông tin tiết học.</p>
+                    </div>
+                    <button type="button" onclick="loadSampleDemoData()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-50 to-blue-50 hover:from-indigo-100 hover:to-blue-100 text-indigo-800 border border-indigo-200/80 text-xs font-bold flex items-center gap-1.5 transition shadow-xs">
+                        <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        <span>Nạp dữ liệu mẫu 5512</span>
+                    </button>
+                </div>
+
+                <!-- Bộ chọn Mẫu phiếu đánh giá -->
+                <div class="mb-6 p-4 rounded-2xl bg-gradient-to-br from-slate-50 via-indigo-50/30 to-emerald-50/30 border border-slate-200/90">
+                    <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-3">Chọn mẫu phiếu đánh giá & xuất Word:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button type="button" id="modeBtn5512" onclick="setFormType('5512')" class="text-left p-3.5 rounded-xl border-2 border-indigo-600 bg-white shadow-sm transition flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full border-2 border-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <div id="modeDot5512" class="w-2.5 h-2.5 rounded-full bg-indigo-600"></div>
+                            </div>
+                            <div>
+                                <div class="font-extrabold text-sm text-indigo-950">Mẫu CV 5512 (Chuẩn)</div>
+                                <div class="text-xs text-slate-600 mt-0.5 leading-relaxed">Phụ lục V — Đánh giá đủ 12 tiêu chí (KH, GV, HS).</div>
+                            </div>
+                        </button>
+
+                        <button type="button" id="modeBtn5555" onclick="setFormType('5555')" class="text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-emerald-400 transition flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                                <div id="modeDot5555" class="w-2.5 h-2.5 rounded-full bg-transparent"></div>
+                            </div>
+                            <div>
+                                <div class="font-extrabold text-sm text-slate-900">Mẫu CV 5555 (Đầy đủ)</div>
+                                <div class="text-xs text-slate-600 mt-0.5 leading-relaxed">Nghiên cứu bài học đủ 3 phần theo 3 Mức độ.</div>
+                            </div>
+                        </button>
+
+                        <button type="button" id="modeBtnNcbhHs" onclick="setFormType('ncbh_hs')" class="text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-400 transition flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                                <div id="modeDotNcbhHs" class="w-2.5 h-2.5 rounded-full bg-transparent"></div>
+                            </div>
+                            <div>
+                                <div class="font-extrabold text-sm text-slate-900">NCBH — Chỉ đánh giá HS</div>
+                                <div class="text-xs text-slate-600 mt-0.5 leading-relaxed">Chỉ quan sát & đánh giá hoạt động học của HS (Không chấm GV).</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                    <!-- Đơn vị chủ quản -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Đơn vị chủ quản</label>
+                        <input type="text" id="orgParent" oninput="handleInput()" value="ỦY BAN NHÂN DÂN XÃ ĐẮC PRING" class="premium-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none">
+                    </div>
+
+                    <!-- Đơn vị trường học -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Đơn vị trường học</label>
+                        <input type="text" id="schoolName" oninput="handleInput()" value="TRƯỜNG PTNT TIỂU HỌC VÀ THCS ĐẮC PRING" class="premium-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none">
+                    </div>
+
+                    <!-- Tên bài dạy -->
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Tên bài dạy <span class="text-rose-500">*</span></label>
+                        <div class="relative flex items-center">
+                            <input type="text" id="lessonName" oninput="handleInput()" placeholder="Nhập tên bài dạy theo kế hoạch bài dạy..." class="premium-input w-full rounded-xl pl-3.5 pr-12 py-3 text-sm font-bold text-slate-900 outline-none">
+                            <button type="button" onclick="toggleVoiceInput('lessonName', this)" title="Đọc tên bài dạy bằng giọng nói" class="absolute right-2 p-2 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Môn học / Hoạt động giáo dục -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Môn học / Hoạt động giáo dục</label>
+                        <input type="text" id="subjectName" oninput="handleInput()" placeholder="Ví dụ: Ngữ văn, Toán, Khoa học tự nhiên..." class="premium-input w-full rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none">
+                    </div>
+
+                    <!-- Lớp, Tiết, Ngày dự giờ -->
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Lớp</label>
+                            <input type="text" id="className" oninput="handleInput()" placeholder="8A" class="premium-input w-full rounded-xl px-3 py-2.5 text-sm font-mono-num font-bold text-slate-900 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Tiết</label>
+                            <input type="text" id="periodNum" oninput="handleInput()" placeholder="3" class="premium-input w-full rounded-xl px-3 py-2.5 text-sm font-mono-num font-bold text-slate-900 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Ngày dự giờ</label>
+                            <input type="date" id="observeDate" oninput="handleInput()" class="premium-input w-full rounded-xl px-2.5 py-2.5 text-sm font-mono-num font-medium text-slate-900 outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Họ tên giáo viên thực hiện -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Họ và tên giáo viên thực hiện (Người dạy)</label>
+                        <input type="text" id="teacherName" oninput="handleInput()" placeholder="Nhập họ và tên giáo viên dạy..." class="premium-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none">
+                    </div>
+
+                    <!-- Họ tên người dự / đánh giá -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Họ và tên người dự / đánh giá</label>
+                            <button type="button" onclick="saveDefaultObserver()" class="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 hover:underline">Lưu làm tên mặc định</button>
+                        </div>
+                        <input type="text" id="observerName" oninput="handleInput()" placeholder="Nhập họ tên người dự giờ..." class="premium-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none">
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+                    <button type="button" onclick="switchTab(2)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-700 to-blue-600 hover:from-indigo-800 hover:to-blue-700 text-white text-sm font-bold flex items-center gap-2 shadow-md shadow-indigo-600/20 transition">
+                        <span>Tiếp tục: Ghi chép 4 hoạt động 5512</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: PHIẾU QUAN SÁT TIẾT DẠY 4 HOẠT ĐỘNG 5512 ==================== -->
+        <section id="tabPanel2" class="hidden space-y-4">
+            <div class="glass-card rounded-2xl p-4 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Phiếu quan sát tiết dạy (Tiến trình 4 hoạt động 5512)</h2>
+                            <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">Chuẩn CV 5512</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Ghi chép theo 4 giai đoạn: <strong>Khởi động → Hình thành kiến thức → Luyện tập → Vận dụng</strong>. Chạm biểu tượng Micro để nhập bằng giọng nói.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <select id="newStageSelect" class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 outline-none focus:border-indigo-500">
+                            <option value="Hoạt động 1: Khởi động (Mở đầu)">+ HĐ 1: Khởi động</option>
+                            <option value="Hoạt động 2: Hình thành kiến thức mới" selected>+ HĐ 2: Hình thành kiến thức</option>
+                            <option value="Hoạt động 3: Luyện tập">+ HĐ 3: Luyện tập</option>
+                            <option value="Hoạt động 4: Vận dụng">+ HĐ 4: Vận dụng</option>
+                        </select>
+                        <button type="button" onclick="addObservationByStage()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-700 to-blue-600 hover:from-indigo-800 hover:to-blue-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                            <span>Thêm hoạt động</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thanh Chips gợi ý nhận xét sư phạm phân loại theo từng hoạt động 5512 -->
+                <div class="mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"/></svg>
+                            <span>Gợi ý nhận xét nhanh (<span id="activeChipCategoryLabel" class="text-indigo-700">HĐ 1: Khởi động</span>):</span>
+                        </span>
+                        <div class="flex items-center gap-1 text-[11px]">
+                            <button type="button" onclick="selectChipCategory(0)" id="chipCat0" class="px-2 py-0.5 rounded-md font-bold bg-indigo-600 text-white">HĐ 1</button>
+                            <button type="button" onclick="selectChipCategory(1)" id="chipCat1" class="px-2 py-0.5 rounded-md font-semibold bg-white text-slate-600 border border-slate-200">HĐ 2</button>
+                            <button type="button" onclick="selectChipCategory(2)" id="chipCat2" class="px-2 py-0.5 rounded-md font-semibold bg-white text-slate-600 border border-slate-200">HĐ 3</button>
+                            <button type="button" onclick="selectChipCategory(3)" id="chipCat3" class="px-2 py-0.5 rounded-md font-semibold bg-white text-slate-600 border border-slate-200">HĐ 4</button>
+                        </div>
+                    </div>
+                    <div id="quickChipsContainer" class="flex flex-wrap gap-1.5">
+                        <!-- Render tự động bằng JS -->
+                    </div>
+                </div>
+
+                <!-- Danh sách thẻ hoạt động dạy học theo tiến trình 5512 -->
+                <div id="observationsContainer" class="space-y-4"></div>
+
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <button type="button" onclick="switchTab(1)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+                        <span>Quay lại</span>
+                    </button>
+                    <button type="button" onclick="switchTab(3)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-700 to-blue-600 hover:from-indigo-800 hover:to-blue-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md shadow-indigo-600/20 transition">
+                        <span id="nextToTab3BtnLabel">Tiếp tục: Chấm điểm 5512</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: CHẤM ĐIỂM TIÊU CHÍ (CV 5512 / CV 5555 / NCBH-HS) ==================== -->
+        <section id="tabPanel3" class="hidden space-y-5">
+            <!-- Bảng tổng quan tiến độ điểm từng nhóm -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span id="scoreSummaryTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Tổng hợp điểm đánh giá theo Công văn 5512</span>
+                        <p id="scoreSummaryHint" class="text-[11px] text-slate-500 mt-0.5">Chạm nhanh mức điểm bội số 0,25 hoặc nhập trực tiếp số điểm vào ô bên phải.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="topScoreBadge" class="text-sm sm:text-base font-mono-num font-extrabold text-indigo-700">0,00 / 20,00 điểm</span>
+                        <span id="topRankBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold">Chưa xếp loại</span>
+                    </div>
+                </div>
+                <div id="groupProgressGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div id="cardGroup1" class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200/70">
+                        <div class="flex justify-between text-xs font-bold text-indigo-950 mb-1.5">
+                            <span id="labelGroup1">1. Kế hoạch bài dạy</span>
+                            <span id="subScore1" class="font-mono-num">0,00 / 6,00</span>
+                        </div>
+                        <div class="w-full h-2 bg-indigo-200/70 rounded-full overflow-hidden">
+                            <div id="barGroup1" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div id="cardGroup2" class="p-3 rounded-xl bg-sky-50/70 border border-sky-200/70">
+                        <div class="flex justify-between text-xs font-bold text-sky-950 mb-1.5">
+                            <span id="labelGroup2">2. Hoạt động của GV</span>
+                            <span id="subScore2" class="font-mono-num">0,00 / 7,00</span>
+                        </div>
+                        <div class="w-full h-2 bg-sky-200/70 rounded-full overflow-hidden">
+                            <div id="barGroup2" class="h-full bg-sky-600 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div id="cardGroup3" class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
+                        <div class="flex justify-between text-xs font-bold text-emerald-950 mb-1.5">
+                            <span id="labelGroup3">3. Hoạt động của HS</span>
+                            <span id="subScore3" class="font-mono-num">0,00 / 7,00</span>
+                        </div>
+                        <div class="w-full h-2 bg-emerald-200/70 rounded-full overflow-hidden">
+                            <div id="barGroup3" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Container render 12 tiêu chí (hoặc 4 tiêu chí HS) -->
+            <div id="criteriaGroupsContainer" class="space-y-5"></div>
+
+            <!-- Khung Nhận xét chung / Phân tích bài học -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <div>
+                        <label id="reflectionLabel" class="block text-xs sm:text-sm font-extrabold text-slate-900">Nhận xét, góp ý & rút kinh nghiệm bài học (Tùy chọn đưa vào cuối phiếu)</label>
+                        <p class="text-xs text-slate-500">Ghi lại ưu điểm nổi bật, nguyên nhân học sinh gặp khó khăn và giải pháp điều chỉnh bài học.</p>
+                    </div>
+                    <button type="button" onclick="toggleVoiceInput('lessonReflection', this)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 flex items-center gap-1 transition shrink-0">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                        <span>Nói</span>
+                    </button>
+                </div>
+                <textarea id="lessonReflection" rows="3" oninput="handleInput()" placeholder="Nhập nhận xét, phân tích hoạt động học của học sinh..." class="premium-input w-full rounded-xl p-3.5 text-sm text-slate-900 outline-none leading-relaxed"></textarea>
+            </div>
+
+            <!-- Quy định xếp loại -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-slate-700">
+                <h4 id="rankingGuideTitle" class="font-extrabold text-slate-900 uppercase tracking-wider text-xs mb-2">Quy định xếp loại bài dạy (Công văn 5512 & Công văn 5555):</h4>
+                <div id="rankingGuideBody" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                    <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80"><strong class="text-emerald-800">Giỏi:</strong> 18,00 – 20,00 điểm</div>
+                    <div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/80"><strong class="text-blue-800">Khá:</strong> 13,50 – dưới 18,00 điểm</div>
+                    <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80"><strong class="text-amber-800">Trung bình:</strong> 10,00 – dưới 13,50 điểm</div>
+                    <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/80"><strong class="text-rose-800">Không đạt:</strong> Dưới 10,00 điểm</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== CHÂN TRANG BẢN QUYỀN ==================== -->
+    <footer class="w-full py-4 px-4 border-t border-slate-200/80 bg-white/70 backdrop-blur-xs text-center">
+        <p class="text-xs sm:text-sm font-semibold text-slate-600">
+            © Bản quyền thuộc <span class="font-extrabold text-indigo-900">Trường PTNT TH và THCS Đắc Pring</span>
+        </p>
+    </footer>
+
+    <!-- ==================== MODAL XEM TRƯỚC BẢN IN WORD A4 ==================== -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex flex-col">
+        <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between border-b border-slate-800 shrink-0">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span id="previewModalTitle" class="font-bold text-sm sm:text-base">Xem trước bản xuất Word (Chuẩn Nghị định 30/2020/NĐ-CP)</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="exportToWord()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <span>Tải về file .DOC</span>
+                </button>
+                <button onclick="closePreviewModal()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="flex-1 overflow-y-auto p-3 sm:p-8 bg-slate-800/90">
+            <div id="previewContent" class="a4-paper"></div>
+        </div>
+    </div>
+
+    <!-- ==================== NGĂN KÉO LỊCH SỬ PHIẾU DỰ GIỜ ==================== -->
+    <div id="historyDrawer" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex justify-end">
+        <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
+            <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div>
+                    <h3 class="font-extrabold text-slate-900 text-base">Lịch sử phiếu đã lưu</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Chạm để mở lại, nhân bản hoặc xuất Word nhanh</p>
+                </div>
+                <button onclick="closeHistoryDrawer()" class="p-2 rounded-xl hover:bg-slate-200 text-slate-600 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="historyList" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL XÁC NHẬN TẠO MỚI ==================== -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200">
+            <h3 class="font-extrabold text-slate-900 text-base">Tạo phiếu dự giờ mới?</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Dữ liệu hiện tại sẽ được làm trống về khung 4 hoạt động chuẩn để bắt đầu tiết mới (tên đơn vị và tên người dự vẫn được giữ lại).</p>
+            <div class="mt-5 flex justify-end gap-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">Hủy</button>
+                <button onclick="executeResetForm()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm transition">Tạo phiếu mới</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST THÔNG BÁO ==================== -->
+    <div id="toastBox" class="fixed top-20 right-4 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-[-10px]">
+        <div id="toastInner" class="bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2 border border-slate-700">
+            <span id="toastIcon" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="toastMessage">Thông báo</span>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DỮ LIỆU TIÊU CHÍ CÔNG VĂN 5512 ====================
+        const CRITERIA_GROUPS_5512 = [
+            {
+                id: "g1",
+                title: "1. Kế hoạch bài dạy",
+                verticalLabel: "1. Kế hoạch bài dạy",
+                maxTotal: 6.00,
+                items: [
+                    { id: "c1", text: "Mức độ phù hợp của các hoạt động học với mục tiêu, nội dung và phương pháp dạy học được sử dụng.", wordHtml: "Mức độ phù hợp của các hoạt động học với mục tiêu, nội dung và phương pháp dạy học được sử dụng.", max: 1.00 },
+                    { id: "c2", text: "Mức độ rõ ràng, chính xác của mục tiêu, nội dung, sản phẩm, cách thức tổ chức thực hiện mỗi hoạt động học của học sinh.", wordHtml: "Mức độ rõ ràng, chính xác của mục tiêu, nội dung, sản phẩm, cách thức tổ chức thực hiện mỗi hoạt động học của học sinh.", max: 2.00 },
+                    { id: "c3", text: "Mức độ phù hợp của thiết bị dạy học và học liệu được sử dụng để tổ chức các hoạt động học của học sinh.", wordHtml: "Mức độ phù hợp của thiết bị dạy học và học liệu được sử dụng để tổ chức các hoạt động học của học sinh.", max: 1.00 },
+                    { id: "c4", text: "Mức độ phù hợp của phương án kiểm tra, đánh giá trong quá trình tổ chức hoạt động học của học sinh.", wordHtml: "Mức độ phù hợp của phương án kiểm tra, đánh giá trong quá trình tổ chức hoạt động học của học sinh.", max: 2.00 }
+                ]
+            },
+            {
+                id: "g2",
+                title: "2. Hoạt động của giáo viên",
+                verticalLabel: "2. Hoạt động của giáo viên",
+                maxTotal: 7.00,
+                items: [
+                    { id: "c5", text: "Mức độ chính xác, phù hợp, sinh động, hấp dẫn của nội dung, phương pháp và hình thức giao nhiệm vụ học tập cho học sinh.", wordHtml: "Mức độ chính xác, phù hợp, sinh động, hấp dẫn của nội dung, phương pháp và hình thức giao nhiệm vụ học tập cho học sinh.", max: 2.00 },
+                    { id: "c6", text: "Khả năng theo dõi, quan sát, phát hiện kịp thời những khó khăn của học sinh.", wordHtml: "Khả năng theo dõi, quan sát, phát hiện kịp thời những khó khăn của học sinh.", max: 1.00 },
+                    { id: "c7", text: "Mức độ phù hợp, hiệu quả của các biện pháp hỗ trợ và khuyến khích học sinh hợp tác, giúp đỡ nhau khi thực hiện nhiệm vụ học tập.", wordHtml: "Mức độ phù hợp, hiệu quả của các biện pháp hỗ trợ và khuyến khích học sinh hợp tác, giúp đỡ nhau khi thực hiện nhiệm vụ học tập.", max: 2.00 },
+                    { id: "c8", text: "Mức độ chính xác, hiệu quả trong việc tổng hợp, phân tích, đánh giá quá trình và kết quả học tập của học sinh (làm rõ những nội dung/yêu cầu về kiến thức, kĩ năng học sinh cần ghi nhận, thực hiện).", wordHtml: "Mức độ chính xác, hiệu quả trong việc tổng hợp, phân tích, đánh giá quá trình và kết quả học tập của học sinh (làm rõ những nội dung/yêu cầu về kiến thức, kĩ năng học sinh cần ghi nhận, thực hiện).", max: 2.00 }
+                ]
+            },
+            {
+                id: "g3",
+                title: "3. Hoạt động của học sinh",
+                verticalLabel: "3. Hoạt động của học sinh",
+                maxTotal: 7.00,
+                items: [
+                    { id: "c9", text: "Khả năng tiếp nhận và sẵn sàng thực hiện nhiệm vụ học tập của học sinh trong lớp.", wordHtml: "Khả năng tiếp nhận và sẵn sàng thực hiện nhiệm vụ học tập của học sinh trong lớp.", max: 2.00 },
+                    { id: "c10", text: "Mức độ tích cực, chủ động, sáng tạo, hợp tác của học sinh trong việc thực hiện các nhiệm vụ học tập.", wordHtml: "Mức độ tích cực, chủ động, sáng tạo, hợp tác của học sinh trong việc thực hiện các nhiệm vụ học tập.", max: 2.00 },
+                    { id: "c11", text: "Mức độ tham gia tích cực của học sinh trong trình bày, thảo luận về kết quả thực hiện nhiệm vụ học tập.", wordHtml: "Mức độ tham gia tích cực của học sinh trong trình bày, thảo luận về kết quả thực hiện nhiệm vụ học tập.", max: 2.00 },
+                    { id: "c12", text: "Mức độ đúng đắn, chính xác, phù hợp của các kết quả thực hiện nhiệm vụ học tập của học sinh.", wordHtml: "Mức độ đúng đắn, chính xác, phù hợp của các kết quả thực hiện nhiệm vụ học tập của học sinh.", max: 1.00 }
+                ]
+            }
+        ];
+
+        // ==================== DỮ LIỆU TIÊU CHÍ CÔNG VĂN 5555 (NGHIÊN CỨU BÀI HỌC - ĐỦ 3 NHÓM) ====================
+        const CRITERIA_GROUPS_5555 = [
+            {
+                id: "g1",
+                title: "1. Kế hoạch và tài liệu dạy học",
+                verticalLabel: "1. Kế hoạch và tài liệu dạy học",
+                maxTotal: 6.00,
+                items: [
+                    {
+                        id: "c1",
+                        text: "Mức độ phù hợp của chuỗi hoạt động học với mục tiêu, nội dung và phương pháp dạy học được sử dụng.",
+                        wordHtml: "Mức độ phù hợp của chuỗi <i>hoạt động học</i> với mục tiêu, nội dung và phương pháp dạy học được sử dụng.",
+                        max: 1.00,
+                        levels: {
+                            m1: "Tình huống/câu hỏi/nhiệm vụ mở đầu nhằm huy động kiến thức/kĩ năng đã có nhưng chưa tạo được mâu thuẫn nhận thức; kiến thức mới trình bày rõ nhưng chưa nêu rõ lí do, mục đích từng câu hỏi/bài tập.",
+                            m2: "Tình huống/câu hỏi/nhiệm vụ mở đầu tạo được mâu thuẫn nhận thức; kiến thức mới thể hiện bằng kênh chữ/hình/tiếng; hệ thống câu hỏi/bài tập có mục đích cụ thể; nêu rõ yêu cầu sản phẩm vận dụng.",
+                            m3: "Tình huống mở đầu gần gũi kinh nghiệm sống, tạo được vấn đề/câu hỏi chính; hệ thống câu hỏi/bài tập gắn tình huống thực tiễn; hướng dẫn học sinh tự xác định vấn đề và hình thức sản phẩm vận dụng."
+                        }
+                    },
+                    {
+                        id: "c2",
+                        text: "Mức độ rõ ràng của mục tiêu, nội dung, kĩ thuật tổ chức và sản phẩm cần đạt được của mỗi nhiệm vụ học tập.",
+                        wordHtml: "Mức độ rõ ràng của mục tiêu, nội dung, kĩ thuật tổ chức và sản phẩm cần đạt được của mỗi <i>nhiệm vụ học tập</i>.",
+                        max: 2.00,
+                        levels: {
+                            m1: "Mục tiêu và sản phẩm học tập mỗi hoạt động mô tả rõ ràng nhưng chưa nêu rõ phương thức hoạt động của học sinh/nhóm học sinh.",
+                            m2: "Mục tiêu và sản phẩm học tập mô tả rõ ràng; phương thức tổ chức hoạt động trình bày cụ thể, phù hợp với sản phẩm học tập cần hoàn thành.",
+                            m3: "Mục tiêu, cách thức hoạt động và sản phẩm học tập mỗi hoạt động mô tả rõ ràng; cách thức tổ chức thể hiện sự phù hợp với sản phẩm và đối tượng học sinh."
+                        }
+                    },
+                    {
+                        id: "c3",
+                        text: "Mức độ phù hợp của thiết bị dạy học và học liệu được sử dụng để tổ chức các hoạt động học của học sinh.",
+                        wordHtml: "Mức độ phù hợp của <i>thiết bị dạy học và học liệu</i> được sử dụng để tổ chức các hoạt động học của học sinh.",
+                        max: 1.00,
+                        levels: {
+                            m1: "Thiết bị dạy học và học liệu phù hợp với sản phẩm học tập nhưng chưa mô tả rõ cách thức học sinh hoạt động với thiết bị, học liệu đó.",
+                            m2: "Thiết bị dạy học và học liệu phù hợp; cách thức học sinh hành động (đọc/viết/nghe/nhìn/thực hành) được mô tả cụ thể, rõ ràng.",
+                            m3: "Thiết bị dạy học và học liệu phù hợp; cách thức học sinh hành động được mô tả cụ thể, rõ ràng, phù hợp với kĩ thuật dạy học tích cực được sử dụng."
+                        }
+                    },
+                    {
+                        id: "c4",
+                        text: "Mức độ hợp lý của phương án kiểm tra, đánh giá trong quá trình tổ chức hoạt động học của học sinh.",
+                        wordHtml: "Mức độ hợp lý của phương án <i>kiểm tra, đánh giá</i> trong quá trình tổ chức hoạt động học của học sinh.",
+                        max: 2.00,
+                        levels: {
+                            m1: "Phương án kiểm tra, đánh giá sản phẩm học tập được mô tả nhưng chưa rõ phương án kiểm tra trong quá trình hoạt động học của học sinh.",
+                            m2: "Phương án kiểm tra, đánh giá quá trình hoạt động học và sản phẩm học tập được mô tả rõ, thể hiện rõ các tiêu chí cần đạt.",
+                            m3: "Phương án kiểm tra, đánh giá quá trình hoạt động học và sản phẩm học tập được mô tả rõ, thể hiện rõ tiêu chí sản phẩm trung gian và sản phẩm cuối cùng."
+                        }
+                    }
+                ]
+            },
+            {
+                id: "g2",
+                title: "2. Tổ chức hoạt động học cho học sinh",
+                verticalLabel: "2. Tổ chức hoạt động học cho học sinh",
+                maxTotal: 7.00,
+                items: [
+                    {
+                        id: "c5",
+                        text: "Mức độ sinh động, hấp dẫn học sinh của phương pháp và hình thức chuyển giao nhiệm vụ học tập.",
+                        wordHtml: "Mức độ sinh động, hấp dẫn học sinh của phương pháp và hình thức chuyển <i>giao nhiệm vụ</i> học tập.",
+                        max: 2.00,
+                        levels: {
+                            m1: "Câu hỏi/lệnh rõ ràng về mục tiêu, nội dung, sản phẩm học tập, đảm bảo cho phần lớn học sinh nhận thức đúng nhiệm vụ phải thực hiện.",
+                            m2: "Câu hỏi/lệnh rõ ràng gắn với thiết bị dạy học và học liệu; đảm bảo cho hầu hết học sinh nhận thức đúng nhiệm vụ và hăng hái thực hiện.",
+                            m3: "Câu hỏi/lệnh rõ ràng gắn với thiết bị dạy học và học liệu; đảm bảo cho 100% học sinh nhận thức đúng nhiệm vụ và hăng hái thực hiện."
+                        }
+                    },
+                    {
+                        id: "c6",
+                        text: "Khả năng theo dõi, quan sát, phát hiện kịp thời những khó khăn của học sinh.",
+                        wordHtml: "Khả năng <i>theo dõi, quan sát, phát hiện</i> kịp thời những khó khăn của học sinh.",
+                        max: 1.00,
+                        levels: {
+                            m1: "Theo dõi, bao quát được quá trình hoạt động của học sinh/nhóm; phát hiện được những học sinh có yêu cầu giúp đỡ hoặc biểu hiện khó khăn.",
+                            m2: "Quan sát được cụ thể quá trình hoạt động trong từng học sinh/nhóm; phát hiện được khó khăn cụ thể mà học sinh gặp phải.",
+                            m3: "Quan sát chi tiết quá trình thực hiện nhiệm vụ đến từng học sinh/nhóm; chủ động phát hiện được khó khăn cụ thể và nguyên nhân gây khó khăn."
+                        }
+                    },
+                    {
+                        id: "c7",
+                        text: "Mức độ phù hợp, hiệu quả của các biện pháp hỗ trợ và khuyến khích học sinh hợp tác, giúp đỡ nhau khi thực hiện nhiệm vụ học tập.",
+                        wordHtml: "Mức độ phù hợp, hiệu quả của các <i>biện pháp hỗ trợ</i> và khuyến khích học sinh hợp tác, giúp đỡ nhau khi thực hiện nhiệm vụ học tập.",
+                        max: 2.00,
+                        levels: {
+                            m1: "Đưa ra được những gợi ý, hướng dẫn cụ thể cho học sinh/nhóm học sinh vượt qua khó khăn và hoàn thành nhiệm vụ được giao.",
+                            m2: "Chỉ ra cho học sinh/nhóm những sai lầm có thể mắc phải; đưa ra định hướng khái quát để học sinh tiếp tục hoạt động và hoàn thành nhiệm vụ.",
+                            m3: "Chỉ ra sai lầm có thể mắc phải; đưa ra định hướng khái quát; khuyến khích được học sinh hợp tác, hỗ trợ lẫn nhau để hoàn thành nhiệm vụ."
+                        }
+                    },
+                    {
+                        id: "c8",
+                        text: "Mức độ hiệu quả hoạt động của giáo viên trong việc tổng hợp, phân tích, đánh giá kết quả hoạt động và quá trình thảo luận của học sinh.",
+                        wordHtml: "Mức độ hiệu quả hoạt động của giáo viên trong việc <i>tổng hợp, phân tích, đánh giá</i> kết quả hoạt động và quá trình thảo luận của học sinh.",
+                        max: 2.00,
+                        levels: {
+                            m1: "Có câu hỏi định hướng để học sinh/nhóm tích cực nhận xét, bổ sung, hoàn thiện sản phẩm; nhận xét, đánh giá được đông đảo học sinh tiếp thu.",
+                            m2: "Lựa chọn một số sản phẩm học tập tổ chức cho học sinh trình bày, nhận xét, bổ sung; câu hỏi định hướng giúp hầu hết học sinh tích cực thảo luận.",
+                            m3: "Lựa chọn sản phẩm học tập điển hình tổ chức trình bày, nhận xét, hoàn thiện lẫn nhau; câu hỏi định hướng giúp hầu hết học sinh tự đánh giá và hoàn thiện sản phẩm."
+                        }
+                    }
+                ]
+            },
+            {
+                id: "g3",
+                title: "3. Hoạt động của học sinh",
+                verticalLabel: "3. Hoạt động của học sinh",
+                maxTotal: 7.00,
+                items: [
+                    {
+                        id: "c9",
+                        text: "Khả năng tiếp nhận và sẵn sàng thực hiện nhiệm vụ học tập của tất cả học sinh trong lớp.",
+                        wordHtml: "Khả năng <i>tiếp nhận và sẵn sàng</i> thực hiện nhiệm vụ học tập của tất cả học sinh trong lớp.",
+                        max: 2.00,
+                        levels: {
+                            m1: "Phần lớn học sinh tiếp nhận đúng nhiệm vụ và sẵn sàng bắt tay vào thực hiện, tuy nhiên vẫn còn một số học sinh bộc lộ chưa hiểu rõ nhiệm vụ.",
+                            m2: "Hầu hết học sinh tiếp nhận đúng và sẵn sàng thực hiện nhiệm vụ, tuy nhiên còn một vài học sinh bộc lộ thái độ chưa tự tin.",
+                            m3: "Tất cả học sinh tiếp nhận đúng và hăng hái, tự tin trong việc thực hiện nhiệm vụ học tập được giao."
+                        }
+                    },
+                    {
+                        id: "c10",
+                        text: "Mức độ tích cực, chủ động, sáng tạo, hợp tác của học sinh trong việc thực hiện các nhiệm vụ học tập.",
+                        wordHtml: "Mức độ <i>tích cực, chủ động, sáng tạo, hợp tác</i> của học sinh trong việc thực hiện các nhiệm vụ học tập.",
+                        max: 2.00,
+                        levels: {
+                            m1: "Nhiều học sinh tỏ ra tích cực, chủ động hợp tác với nhau; tuy nhiên, một số học sinh có biểu hiện dựa dẫm, chờ đợi.",
+                            m2: "Hầu hết học sinh tỏ ra tích cực, chủ động, hợp tác với nhau; còn một vài học sinh lúng túng hoặc chưa thực sự tham gia hoạt động nhóm.",
+                            m3: "Tất cả học sinh tích cực, chủ động, hợp tác với nhau để thực hiện nhiệm vụ học tập; nhiều học sinh/nhóm có sáng tạo trong cách thức thực hiện."
+                        }
+                    },
+                    {
+                        id: "c11",
+                        text: "Mức độ tham gia tích cực của học sinh trong trình bày, trao đổi, thảo luận về kết quả thực hiện nhiệm vụ học tập.",
+                        wordHtml: "Mức độ tham gia tích cực của học sinh trong <i>trình bày, trao đổi, thảo luận</i> về kết quả thực hiện nhiệm vụ học tập.",
+                        max: 2.00,
+                        levels: {
+                            m1: "Nhiều học sinh hăng hái, tự tin trình bày, trao đổi ý kiến; tuy nhiên, nhiều nhóm thảo luận chưa sôi nổi, một số học sinh chưa trình bày được quan điểm.",
+                            m2: "Hầu hết học sinh hăng hái, tự tin trình bày; đa số nhóm thảo luận sôi nổi, tự tin; đa số nhóm trưởng biết cách điều hành nhưng còn vài em chưa tích cực.",
+                            m3: "Tất cả học sinh tích cực, hăng hái, tự tin trình bày, trao đổi; các nhóm thảo luận sôi nổi; các nhóm trưởng đều biết điều hành và khái quát nội dung."
+                        }
+                    },
+                    {
+                        id: "c12",
+                        text: "Mức độ đúng đắn, chính xác, phù hợp của các kết quả thực hiện nhiệm vụ học tập của học sinh.",
+                        wordHtml: "Mức độ <i>đúng đắn, chính xác, phù hợp</i> của các kết quả thực hiện nhiệm vụ học tập của học sinh.",
+                        max: 1.00,
+                        levels: {
+                            m1: "Nhiều học sinh trả lời câu hỏi/làm bài tập đúng yêu cầu về thời gian, nội dung, cách thức; tuy nhiên một số em chưa hoàn thành hoặc kết quả chưa chính xác.",
+                            m2: "Đa số học sinh trả lời câu hỏi/làm bài tập đúng yêu cầu về thời gian, nội dung, cách thức; song còn một vài em trình bày chưa rõ ràng.",
+                            m3: "Tất cả học sinh đều trả lời câu hỏi/làm bài tập đúng yêu cầu về thời gian, nội dung và cách thức trình bày; nhiều câu trả lời thể hiện sự sáng tạo."
+                        }
+                    }
+                ]
+            }
+        ];
+
+        // ==================== DỮ LIỆU TIÊU CHÍ CHỈ ĐÁNH GIÁ HỌC SINH (NCBH - KHÔNG ĐÁNH GIÁ GV) ====================
+        const CRITERIA_GROUPS_NCBH_HS = [
+            {
+                id: "g3",
+                title: "Đánh giá hoạt động học của học sinh (Nghiên cứu bài học)",
+                verticalLabel: "Hoạt động của học sinh",
+                maxTotal: 10.00,
+                items: [
+                    {
+                        id: "hs1",
+                        text: "1. Khả năng tiếp nhận và sẵn sàng thực hiện nhiệm vụ học tập của tất cả học sinh trong lớp.",
+                        wordHtml: "Khả năng <i>tiếp nhận và sẵn sàng</i> thực hiện nhiệm vụ học tập của tất cả học sinh trong lớp.",
+                        max: 2.50,
+                        levels: {
+                            m1: "Mức 1: Phần lớn học sinh tiếp nhận đúng nhiệm vụ và sẵn sàng bắt tay vào thực hiện nhiệm vụ được giao, tuy nhiên vẫn còn một số học sinh bộc lộ chưa hiểu rõ nhiệm vụ học tập được giao.",
+                            m2: "Mức 2: Hầu hết học sinh tiếp nhận đúng và sẵn sàng thực hiện nhiệm vụ, tuy nhiên còn một vài học sinh bộc lộ thái độ chưa tự tin trong việc thực hiện nhiệm vụ học tập được giao.",
+                            m3: "Mức 3: Tất cả học sinh tiếp nhận đúng và hăng hái, tự tin trong việc thực hiện nhiệm vụ học tập được giao."
+                        }
+                    },
+                    {
+                        id: "hs2",
+                        text: "2. Mức độ tích cực, chủ động, sáng tạo, hợp tác của học sinh trong việc thực hiện các nhiệm vụ học tập.",
+                        wordHtml: "Mức độ <i>tích cực, chủ động, sáng tạo, hợp tác</i> của học sinh trong việc thực hiện các nhiệm vụ học tập.",
+                        max: 2.50,
+                        levels: {
+                            m1: "Mức 1: Nhiều học sinh tỏ ra tích cực, chủ động hợp tác với nhau để thực hiện các nhiệm vụ học tập; tuy nhiên, một số học sinh có biểu hiện dựa dẫm, chờ đợi.",
+                            m2: "Mức 2: Hầu hết học sinh tỏ ra tích cực, chủ động, hợp tác với nhau để thực hiện các nhiệm vụ học tập; còn một vài học sinh lúng túng hoặc chưa thực sự tham gia vào hoạt động nhóm.",
+                            m3: "Mức 3: Tất cả học sinh tích cực, chủ động, hợp tác với nhau để thực hiện nhiệm vụ học tập; nhiều học sinh/nhóm học sinh có sáng tạo trong cách thức thực hiện nhiệm vụ."
+                        }
+                    },
+                    {
+                        id: "hs3",
+                        text: "3. Mức độ tham gia tích cực của học sinh trong trình bày, trao đổi, thảo luận về kết quả thực hiện nhiệm vụ học tập.",
+                        wordHtml: "Mức độ tham gia tích cực của học sinh trong <i>trình bày, trao đổi, thảo luận</i> về kết quả thực hiện nhiệm vụ học tập.",
+                        max: 2.50,
+                        levels: {
+                            m1: "Mức 1: Nhiều học sinh hăng hái, tự tin trình bày, trao đổi ý kiến/quan điểm của cá nhân; tuy nhiên, nhiều học sinh/nhóm học sinh thảo luận chưa sôi nổi; vai trò của nhóm trưởng chưa thật nổi bật.",
+                            m2: "Mức 2: Hầu hết học sinh hăng hái, tự tin trình bày, trao đổi ý kiến; đa số học sinh/nhóm thảo luận sôi nổi, tự tin; đa số nhóm trưởng biết cách điều hành nhưng còn vài học sinh chưa tích cực.",
+                            m3: "Mức 3: Tất cả học sinh tích cực, hăng hái, tự tin trình bày, trao đổi ý kiến; các học sinh/nhóm thảo luận sôi nổi, tự tin; các nhóm trưởng đều biết điều hành và khái quát nội dung."
+                        }
+                    },
+                    {
+                        id: "hs4",
+                        text: "4. Mức độ đúng đắn, chính xác, phù hợp của các kết quả thực hiện nhiệm vụ học tập của học sinh.",
+                        wordHtml: "Mức độ <i>đúng đắn, chính xác, phù hợp</i> của các kết quả thực hiện nhiệm vụ học tập của học sinh.",
+                        max: 2.50,
+                        levels: {
+                            m1: "Mức 1: Nhiều học sinh trả lời câu hỏi/làm bài tập đúng với yêu cầu của giáo viên về thời gian, nội dung và cách thức trình bày; tuy nhiên một số học sinh chưa hoàn thành hoặc kết quả chưa chính xác.",
+                            m2: "Mức 2: Đa số học sinh trả lời câu hỏi/làm bài tập đúng với yêu cầu về thời gian, nội dung và cách thức trình bày; song còn một vài học sinh trình bày/diễn đạt kết quả chưa rõ ràng.",
+                            m3: "Mức 3: Tất cả học sinh đều trả lời câu hỏi/làm bài tập đúng với yêu cầu về thời gian, nội dung và cách thức trình bày; nhiều câu trả lời/đáp án thể hiện sự sáng tạo trong suy nghĩ và cách thể hiện."
+                        }
+                    }
+                ]
+            }
+        ];
+
+        const STAGE_CHIP_BANKS = [
+            {
+                label: "HĐ 1: Khởi động",
+                chips: [
+                    "Tình huống khởi động gần gũi, tạo hứng thú và kết nối tự nhiên với bài mới.",
+                    "Học sinh hào hứng tham gia, bộc lộ nhận thức ban đầu về chủ đề bài học.",
+                    "Chuyển giao nhiệm vụ mở đầu rõ ràng, ngắn gọn, đúng thời lượng quy định.",
+                    "Cần thu gọn thời gian khởi động để dành thêm thời lượng cho hoạt động khám phá."
+                ]
+            },
+            {
+                label: "HĐ 2: Hình thành kiến thức",
+                chips: [
+                    "Giao nhiệm vụ học tập rõ ràng về mục tiêu, nội dung, sản phẩm và cách thức thực hiện.",
+                    "Học sinh tích cực thảo luận nhóm, hợp tác chia sẻ nhiệm vụ hiệu quả.",
+                    "Giáo viên bao quát lớp tốt, kịp thời hỗ trợ học sinh gặp khó khăn.",
+                    "Chốt kiến thức trọng tâm chính xác, khắc sâu nội dung cốt lõi của bài học.",
+                    "Một số học sinh còn rụt rè khi báo cáo kết quả, cần khuyến khích thêm."
+                ]
+            },
+            {
+                label: "HĐ 3: Luyện tập",
+                chips: [
+                    "Hệ thống bài tập bám sát mục tiêu, phân hóa từ cơ bản đến nâng cao.",
+                    "Học sinh vận dụng tốt kiến thức vừa học để hoàn thành phiếu bài tập.",
+                    "Tổ chức nhận xét chéo giữa các nhóm hiệu quả, học sinh tự tin phản biện.",
+                    "Giáo viên phân tích, chuẩn hóa lỗi sai phổ biến của học sinh kịp thời."
+                ]
+            },
+            {
+                label: "HĐ 4: Vận dụng",
+                chips: [
+                    "Nhiệm vụ vận dụng gắn với tình huống thực tiễn đời sống địa phương.",
+                    "Hướng dẫn cụ thể tiêu chí sản phẩm và hình thức báo cáo ở tiết sau.",
+                    "Khuyến khích học sinh tìm tòi, mở rộng kiến thức sau giờ học."
+                ]
+            }
+        ];
+
+        function getDefault5512Observations() {
+            return [
+                {
+                    id: "obs_init_1",
+                    stage: "Hoạt động 1: Khởi động (Mở đầu)",
+                    activity: "- GV tổ chức hoạt động khởi động, chuyển giao nhiệm vụ mở đầu.\n- HS tiếp nhận nhiệm vụ, huy động kiến thức đã có để trả lời.",
+                    comment: ""
+                },
+                {
+                    id: "obs_init_2",
+                    stage: "Hoạt động 2: Hình thành kiến thức mới",
+                    activity: "- GV giao nhiệm vụ khám phá kiến thức qua phiếu học tập/học liệu.\n- HS thực hiện nhiệm vụ cá nhân/nhóm, báo cáo và thảo luận.\n- GV nhận xét, chốt kiến thức trọng tâm.",
+                    comment: ""
+                },
+                {
+                    id: "obs_init_3",
+                    stage: "Hoạt động 3: Luyện tập",
+                    activity: "- GV giao hệ thống câu hỏi/bài tập củng cố kiến thức.\n- HS làm bài, trình bày kết quả và nhận xét lẫn nhau.",
+                    comment: ""
+                },
+                {
+                    id: "obs_init_4",
+                    stage: "Hoạt động 4: Vận dụng",
+                    activity: "- GV giao nhiệm vụ vận dụng kiến thức giải quyết tình huống thực tiễn.\n- HS tiếp nhận yêu cầu và định hướng sản phẩm cần hoàn thành.",
+                    comment: ""
+                }
+            ];
+        }
+
+        // ==================== TRẠNG THÁI ỨNG DỤNG ====================
+        const STORAGE_DRAFT_KEY = "dugio_5512_5555_draft_v4";
+        const STORAGE_HISTORY_KEY = "dugio_5512_5555_history_v4";
+        const STORAGE_OBSERVER_KEY = "dugio_5512_default_observer";
+
+        let state = {
+            id: null,
+            formType: "5512",
+            orgParent: "ỦY BAN NHÂN DÂN XÃ ĐẮC PRING",
+            schoolName: "TRƯỜNG PTNT TIỂU HỌC VÀ THCS ĐẮC PRING",
+            lessonName: "",
+            subjectName: "",
+            className: "",
+            periodNum: "",
+            observeDate: new Date().toISOString().slice(0, 10),
+            teacherName: "",
+            observerName: "",
+            lessonReflection: "",
+            scores: {},
+            observations: getDefault5512Observations()
+        };
+
+        let lastFocusedObsInput = null;
+        let currentChipCatIdx = 0;
+
+        // ==================== HELPER LẤY BỘ TIÊU CHÍ ĐANG CHỌN ====================
+        function getActiveCriteriaGroups() {
+            if (state.formType === "5555") return CRITERIA_GROUPS_5555;
+            if (state.formType === "ncbh_hs") return CRITERIA_GROUPS_NCBH_HS;
+            return CRITERIA_GROUPS_5512;
+        }
+
+        // ==================== CHUYỂN ĐỔI MẪU PHIẾU (5512 / 5555 / NCBH-HS) ====================
+        function setFormType(type) {
+            state.formType = type;
+            updateFormTypeUI();
+            renderCriteriaUI();
+            recalculateScores();
+            saveDraftToStorage();
+            const labelMap = {
+                "5512": "Đã chuyển sang mẫu Công văn 5512/BGDĐT-GDTrH",
+                "5555": "Đã chuyển sang mẫu Công văn 5555 (Nghiên cứu bài học đầy đủ)",
+                "ncbh_hs": "Đã chuyển sang mẫu NCBH — Chỉ đánh giá hoạt động học của HS"
+            };
+            showToast(labelMap[type] || "Đã chuyển mẫu phiếu");
+        }
+
+        function updateFormTypeUI() {
+            const is5555 = state.formType === "5555";
+            const isNcbhHs = state.formType === "ncbh_hs";
+            const is5512 = !is5555 && !isNcbhHs;
+
+            const modes = [
+                { key: "5512", active: is5512, color: "indigo" },
+                { key: "5555", active: is5555, color: "emerald" },
+                { key: "NcbhHs", active: isNcbhHs, color: "teal" }
+            ];
+
+            modes.forEach(m => {
+                const btnEl = document.getElementById(`modeBtn${m.key}`);
+                const dotEl = document.getElementById(`modeDot${m.key}`);
+                if (!btnEl || !dotEl) return;
+                if (m.active) {
+                    btnEl.className = `text-left p-3.5 rounded-xl border-2 border-${m.color}-600 bg-gradient-to-br from-white to-${m.color}-50/80 shadow-md shadow-${m.color}-600/10 transition flex items-start gap-3`;
+                    dotEl.className = `w-2.5 h-2.5 rounded-full bg-${m.color}-600`;
+                    dotEl.parentElement.className = `w-5 h-5 rounded-full border-2 border-${m.color}-600 flex items-center justify-center shrink-0 mt-0.5`;
+                } else {
+                    btnEl.className = "text-left p-3.5 rounded-xl border-2 border-slate-200/90 bg-white/80 hover:bg-white hover:border-slate-300 transition flex items-start gap-3";
+                    dotEl.className = "w-2.5 h-2.5 rounded-full bg-transparent";
+                    dotEl.parentElement.className = "w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5";
+                }
+            });
+
+            const headerBadge = document.getElementById("headerFormBadge");
+            const tab3Label = document.getElementById("tab3Label");
+            const nextBtnLabel = document.getElementById("nextToTab3BtnLabel");
+            const scoreTitle = document.getElementById("scoreSummaryTitle");
+            const scoreHint = document.getElementById("scoreSummaryHint");
+            const rankTitle = document.getElementById("rankingGuideTitle");
+            const rankBody = document.getElementById("rankingGuideBody");
+
+            const cardG1 = document.getElementById("cardGroup1");
+            const cardG2 = document.getElementById("cardGroup2");
+            const cardG3 = document.getElementById("cardGroup3");
+            const progressGrid = document.getElementById("groupProgressGrid");
+
+            if (isNcbhHs) {
+                headerBadge.textContent = "NCBH • CHỈ ĐÁNH GIÁ HS";
+                headerBadge.className = "hidden lg:inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-50 text-teal-700 border border-teal-200/80";
+                tab3Label.textContent = "Đánh giá HS (3 Mức)";
+                nextBtnLabel.textContent = "Tiếp tục: Đánh giá hoạt động HS";
+                scoreTitle.textContent = "Tổng hợp điểm đánh giá Hoạt động của Học sinh (Thang 10,00)";
+                scoreHint.textContent = "Không chấm điểm giáo viên — Chỉ đánh giá 4 tiêu chí hoạt động học của học sinh theo 3 Mức độ.";
+
+                cardG1.classList.add("hidden");
+                cardG2.classList.add("hidden");
+                progressGrid.className = "grid grid-cols-1 gap-3";
+                document.getElementById("labelGroup3").textContent = "Hoạt động học của học sinh (4 tiêu chí)";
+
+                rankTitle.textContent = "Quy định xếp mức Hoạt động học của Học sinh (Thang 10,00 điểm):";
+                rankBody.innerHTML = `
+                    <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80"><strong class="text-emerald-800">Mức 3 (Tốt):</strong> 8,00 – 10,00 điểm (80% – 100%)</div>
+                    <div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/80"><strong class="text-blue-800">Mức 2 (Khá):</strong> 6,50 – dưới 8,00 điểm (65% – 80%)</div>
+                    <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80"><strong class="text-amber-800">Mức 1 (Đạt):</strong> 5,00 – dưới 6,50 điểm (50% – 65%)</div>
+                    <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/80"><strong class="text-rose-800">Chưa đạt Mức 1:</strong> Dưới 5,00 điểm</div>
+                `;
+            } else {
+                cardG1.classList.remove("hidden");
+                cardG2.classList.remove("hidden");
+                progressGrid.className = "grid grid-cols-1 sm:grid-cols-3 gap-3";
+
+                if (is5555) {
+                    headerBadge.textContent = "CV 5555 • NCBH";
+                    headerBadge.className = "hidden lg:inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200/80";
+                    tab3Label.textContent = "Đánh giá 5555";
+                    nextBtnLabel.textContent = "Tiếp tục: Chấm điểm 5555";
+                    scoreTitle.textContent = "Tổng hợp điểm đánh giá theo Công văn 5555 (3 Mức độ)";
+                    scoreHint.textContent = "Mức 1 (50–65% điểm tối đa) • Mức 2 (65–80%) • Mức 3 (80–100%), bội số 0,25.";
+                    document.getElementById("labelGroup1").textContent = "1. KH & tài liệu DH";
+                    document.getElementById("labelGroup2").textContent = "2. Tổ chức HĐ học";
+                    document.getElementById("labelGroup3").textContent = "3. Hoạt động của HS";
+                } else {
+                    headerBadge.textContent = "CV 5512 • THCS";
+                    headerBadge.className = "hidden lg:inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200/80";
+                    tab3Label.textContent = "Đánh giá 5512";
+                    nextBtnLabel.textContent = "Tiếp tục: Chấm điểm 5512";
+                    scoreTitle.textContent = "Tổng hợp điểm đánh giá theo Công văn 5512";
+                    scoreHint.textContent = "Chạm nhanh mức điểm bội số 0,25 hoặc nhập trực tiếp số điểm vào ô bên phải.";
+                    document.getElementById("labelGroup1").textContent = "1. Kế hoạch bài dạy";
+                    document.getElementById("labelGroup2").textContent = "2. Hoạt động của GV";
+                    document.getElementById("labelGroup3").textContent = "3. Hoạt động của HS";
+                }
+
+                rankTitle.textContent = "Quy định xếp loại bài dạy (Công văn 5512 & Công văn 5555):";
+                rankBody.innerHTML = `
+                    <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80"><strong class="text-emerald-800">Giỏi:</strong> 18,00 – 20,00 điểm</div>
+                    <div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/80"><strong class="text-blue-800">Khá:</strong> 13,50 – dưới 18,00 điểm</div>
+                    <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80"><strong class="text-amber-800">Trung bình:</strong> 10,00 – dưới 13,50 điểm</div>
+                    <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/80"><strong class="text-rose-800">Không đạt:</strong> Dưới 10,00 điểm</div>
+                `;
+            }
+        }
+
+        // ==================== KHỞI TẠO & ĐIỀU HƯỚNG ====================
+        window.addEventListener("DOMContentLoaded", () => {
+            loadDraftFromStorage();
+            updateFormTypeUI();
+            renderQuickChips();
+            renderObservationsUI();
+            renderCriteriaUI();
+            syncFormFromState();
+            recalculateScores();
+            updateHistoryBadge();
+        });
+
+        function switchTab(tabNum) {
+            [1, 2, 3].forEach(num => {
+                const panel = document.getElementById(`tabPanel${num}`);
+                const btn = document.getElementById(`tabBtn${num}`);
+                const badge = btn.querySelector("span:first-child");
+                if (num === tabNum) {
+                    panel.classList.remove("hidden");
+                    btn.className = "tab-btn py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-white text-indigo-800 shadow-sm ring-1 ring-indigo-500/15";
+                    if (badge) badge.className = "w-5 h-5 rounded-lg bg-gradient-to-br from-indigo-600 to-blue-600 text-white font-mono-num text-xs flex items-center justify-center font-bold shadow-xs";
+                } else {
+                    panel.classList.add("hidden");
+                    btn.className = "tab-btn py-2 px-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
+                    if (badge) badge.className = "w-5 h-5 rounded-lg bg-slate-300/80 text-slate-700 font-mono-num text-xs flex items-center justify-center font-bold";
+                }
+            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function handleInput() {
+            state.orgParent = document.getElementById("orgParent").value;
+            state.schoolName = document.getElementById("schoolName").value;
+            state.lessonName = document.getElementById("lessonName").value;
+            state.subjectName = document.getElementById("subjectName").value;
+            state.className = document.getElementById("className").value;
+            state.periodNum = document.getElementById("periodNum").value;
+            state.observeDate = document.getElementById("observeDate").value;
+            state.teacherName = document.getElementById("teacherName").value;
+            state.observerName = document.getElementById("observerName").value;
+            state.lessonReflection = document.getElementById("lessonReflection").value;
+            saveDraftToStorage();
+        }
+
+        function syncFormFromState() {
+            document.getElementById("orgParent").value = state.orgParent || "ỦY BAN NHÂN DÂN XÃ ĐẮC PRING";
+            document.getElementById("schoolName").value = state.schoolName || "TRƯỜNG PTNT TIỂU HỌC VÀ THCS ĐẮC PRING";
+            document.getElementById("lessonName").value = state.lessonName || "";
+            document.getElementById("subjectName").value = state.subjectName || "";
+            document.getElementById("className").value = state.className || "";
+            document.getElementById("periodNum").value = state.periodNum || "";
+            document.getElementById("observeDate").value = state.observeDate || new Date().toISOString().slice(0, 10);
+            document.getElementById("teacherName").value = state.teacherName || "";
+            document.getElementById("observerName").value = state.observerName || "";
+            document.getElementById("lessonReflection").value = state.lessonReflection || "";
+        }
+
+        function saveDraftToStorage() {
+            try {
+                localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(state));
+                const statusEl = document.getElementById("autoSaveStatus");
+                if (statusEl) {
+                    const now = new Date();
+                    const hh = String(now.getHours()).padStart(2, "0");
+                    const mm = String(now.getMinutes()).padStart(2, "0");
+                    statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Đã lưu nháp lúc ${hh}:${mm}</span>`;
+                }
+            } catch (e) {
+                console.warn("Storage error:", e);
+            }
+        }
+
+        function loadDraftFromStorage() {
+            try {
+                const savedObserver = localStorage.getItem(STORAGE_OBSERVER_KEY);
+                const rawDraft = localStorage.getItem(STORAGE_DRAFT_KEY);
+                if (rawDraft) {
+                    const parsed = JSON.parse(rawDraft);
+                    state = { ...state, ...parsed };
+                    if (!state.observations || !state.observations.length) {
+                        state.observations = getDefault5512Observations();
+                    }
+                }
+                if (!state.observerName && savedObserver) {
+                    state.observerName = savedObserver;
+                }
+            } catch (e) {
+                console.warn("Load draft error:", e);
+            }
+        }
+
+        function saveDefaultObserver() {
+            const val = document.getElementById("observerName").value.trim();
+            if (!val) {
+                showToast("Vui lòng nhập họ tên người dự trước khi lưu mặc định.");
+                return;
+            }
+            localStorage.setItem(STORAGE_OBSERVER_KEY, val);
+            showToast("Đã lưu tên người dự mặc định cho các lần sau!");
+        }
+
+        // ==================== CHIPS GỢI Ý NHẬN XÉT & QUAN SÁT 5512 ====================
+        function selectChipCategory(idx) {
+            currentChipCatIdx = idx;
+            [0, 1, 2, 3].forEach(i => {
+                const btn = document.getElementById(`chipCat${i}`);
+                if (!btn) return;
+                if (i === idx) {
+                    btn.className = "px-2 py-0.5 rounded-md font-bold bg-indigo-600 text-white";
+                } else {
+                    btn.className = "px-2 py-0.5 rounded-md font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100";
+                }
+            });
+            const cat = STAGE_CHIP_BANKS[idx] || STAGE_CHIP_BANKS[0];
+            const labelEl = document.getElementById("activeChipCategoryLabel");
+            if (labelEl) labelEl.textContent = cat.label;
+            renderQuickChips();
+        }
+
+        function renderQuickChips() {
+            const container = document.getElementById("quickChipsContainer");
+            if (!container) return;
+            const cat = STAGE_CHIP_BANKS[currentChipCatIdx] || STAGE_CHIP_BANKS[0];
+            container.innerHTML = cat.chips.map(text => `
+                <button type="button" onclick="insertQuickChip('${text.replace(/'/g, "\\'")}')" class="text-left px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 border border-slate-200 hover:border-indigo-300 text-xs font-medium transition shadow-2xs">
+                    + ${text}
+                </button>
+            `).join("");
+        }
+
+        function insertQuickChip(text) {
+            let targetObsIdx = currentChipCatIdx;
+            if (lastFocusedObsInput && lastFocusedObsInput.dataset && lastFocusedObsInput.dataset.obsIndex !== undefined) {
+                targetObsIdx = parseInt(lastFocusedObsInput.dataset.obsIndex, 10);
+            }
+            if (!state.observations[targetObsIdx]) {
+                targetObsIdx = 0;
+            }
+            const currentVal = state.observations[targetObsIdx].comment || "";
+            const prefix = currentVal.trim() ? currentVal.trim() + "\n- " : "- ";
+            state.observations[targetObsIdx].comment = prefix + text;
+            renderObservationsUI();
+            saveDraftToStorage();
+            showToast("Đã chèn nhận xét vào " + (state.observations[targetObsIdx].stage || "hoạt động"));
+        }
+
+        function getStageBadgeStyle(stageText) {
+            const s = (stageText || "").toLowerCase();
+            if (s.includes("khởi động") || s.includes("mở đầu")) {
+                return { bg: "bg-amber-50 border-amber-200 text-amber-800", dot: "bg-amber-500", catIdx: 0 };
+            }
+            if (s.includes("hình thành")) {
+                return { bg: "bg-indigo-50 border-indigo-200 text-indigo-800", dot: "bg-indigo-600", catIdx: 1 };
+            }
+            if (s.includes("luyện tập")) {
+                return { bg: "bg-sky-50 border-sky-200 text-sky-800", dot: "bg-sky-600", catIdx: 2 };
+            }
+            if (s.includes("vận dụng")) {
+                return { bg: "bg-emerald-50 border-emerald-200 text-emerald-800", dot: "bg-emerald-600", catIdx: 3 };
+            }
+            return { bg: "bg-slate-100 border-slate-200 text-slate-700", dot: "bg-slate-500", catIdx: 1 };
+        }
+
+        function renderObservationsUI() {
+            const container = document.getElementById("observationsContainer");
+            if (!container) return;
+            container.innerHTML = "";
+
+            state.observations.forEach((obs, idx) => {
+                const badgeStyle = getStageBadgeStyle(obs.stage);
+                const card = document.createElement("div");
+                card.className = "rounded-2xl border border-slate-200/90 bg-white p-3.5 sm:p-4 shadow-xs transition hover:border-indigo-200";
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+                        <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-extrabold ${badgeStyle.bg} shrink-0">
+                                <span class="w-2 h-2 rounded-full ${badgeStyle.dot}"></span>
+                                <span>Bước ${idx + 1}</span>
+                            </span>
+                            <input type="text" value="${escapeAttr(obs.stage || '')}" onchange="updateObservation(${idx}, 'stage', this.value)" placeholder="Tên hoạt động dạy học..." class="w-full text-xs sm:text-sm font-extrabold text-slate-900 bg-slate-50 hover:bg-slate-100 focus:bg-white rounded-lg px-2.5 py-1.5 border border-transparent focus:border-indigo-400 outline-none">
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="moveObservation(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Di chuyển lên" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+                            </button>
+                            <button type="button" onclick="moveObservation(${idx}, 1)" ${idx === state.observations.length - 1 ? 'disabled' : ''} title="Di chuyển xuống" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <button type="button" onclick="removeObservation(${idx})" title="Xóa dòng này" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Hoạt động dạy, học theo tiến trình</label>
+                                <button type="button" onclick="toggleVoiceObs(${idx}, 'activity', this)" class="px-2 py-0.5 rounded-md text-[11px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                                    <span>Nói</span>
+                                </button>
+                            </div>
+                            <textarea rows="3" oninput="updateObservation(${idx}, 'activity', this.value)" placeholder="Ghi diễn biến hoạt động của GV và HS..." class="premium-input w-full rounded-xl p-2.5 text-xs sm:text-sm text-slate-900 outline-none leading-relaxed">${escapeHtml(obs.activity || '')}</textarea>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Nhận xét (Ưu điểm / Hạn chế)</label>
+                                <button type="button" onclick="toggleVoiceObs(${idx}, 'comment', this)" class="px-2 py-0.5 rounded-md text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                                    <span>Nói</span>
+                                </button>
+                            </div>
+                            <textarea rows="3" data-obs-index="${idx}" onfocus="lastFocusedObsInput = this; selectChipCategory(${badgeStyle.catIdx})" oninput="updateObservation(${idx}, 'comment', this.value)" placeholder="Chạm vào đây rồi chọn gợi ý nhanh phía trên hoặc gõ nhận xét..." class="premium-input w-full rounded-xl p-2.5 text-xs sm:text-sm text-slate-900 outline-none leading-relaxed">${escapeHtml(obs.comment || '')}</textarea>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function addObservationByStage() {
+            const sel = document.getElementById("newStageSelect");
+            const stageTitle = sel ? sel.value : "Hoạt động 2: Hình thành kiến thức mới";
+            state.observations.push({
+                id: "obs_" + Date.now(),
+                stage: stageTitle,
+                activity: "- GV chuyển giao nhiệm vụ học tập.\n- HS thực hiện nhiệm vụ và báo cáo kết quả.",
+                comment: ""
+            });
+            renderObservationsUI();
+            saveDraftToStorage();
+            showToast("Đã thêm " + stageTitle);
+        }
+
+        function updateObservation(idx, field, val) {
+            if (state.observations[idx]) {
+                state.observations[idx][field] = val;
+                saveDraftToStorage();
+            }
+        }
+
+        function moveObservation(idx, dir) {
+            const targetIdx = idx + dir;
+            if (targetIdx < 0 || targetIdx >= state.observations.length) return;
+            const temp = state.observations[idx];
+            state.observations[idx] = state.observations[targetIdx];
+            state.observations[targetIdx] = temp;
+            renderObservationsUI();
+            saveDraftToStorage();
+        }
+
+        function removeObservation(idx) {
+            if (state.observations.length <= 1) {
+                showToast("Cần giữ lại ít nhất 1 hoạt động trong phiếu.");
+                return;
+            }
+            state.observations.splice(idx, 1);
+            renderObservationsUI();
+            saveDraftToStorage();
+        }
+
+        // ==================== RENDER BẢNG CHẤM ĐIỂM TIÊU CHÍ ====================
+        function renderCriteriaUI() {
+            const container = document.getElementById("criteriaGroupsContainer");
+            container.innerHTML = "";
+            const groups = getActiveCriteriaGroups();
+            const is5555 = state.formType === "5555";
+            const isNcbhHs = state.formType === "ncbh_hs";
+            const showLevels = is5555 || isNcbhHs;
+
+            groups.forEach((group, gIdx) => {
+                const groupCard = document.createElement("div");
+                groupCard.className = "glass-card rounded-2xl overflow-hidden";
+
+                const groupThemes = [
+                    { headerBg: "bg-gradient-to-r from-indigo-900 via-indigo-800 to-blue-800", titleColor: "text-white", badgeStyle: "bg-white/15 text-white border-white/25 backdrop-blur-xs" },
+                    { headerBg: "bg-gradient-to-r from-slate-800 via-blue-900 to-cyan-800", titleColor: "text-white", badgeStyle: "bg-white/15 text-white border-white/25 backdrop-blur-xs" },
+                    { headerBg: "bg-gradient-to-r from-emerald-800 via-teal-800 to-cyan-800", titleColor: "text-white", badgeStyle: "bg-white/15 text-white border-white/25 backdrop-blur-xs" }
+                ];
+                const theme = isNcbhHs ? groupThemes[2] : (groupThemes[gIdx] || groupThemes[0]);
+
+                let rowsHtml = "";
+                group.items.forEach((item, idx) => {
+                    const currentVal = state.scores[item.id] !== undefined ? state.scores[item.id] : "";
+
+                    let quickButtons = [];
+                    if (item.max === 2.50) {
+                        quickButtons = [
+                            { val: 1.25, tag: "M1" },
+                            { val: 1.50, tag: "M1" },
+                            { val: 1.75, tag: "M2" },
+                            { val: 2.00, tag: "M2" },
+                            { val: 2.25, tag: "M3" },
+                            { val: 2.50, tag: "M3" }
+                        ];
+                    } else if (item.max === 1.00) {
+                        quickButtons = [
+                            { val: 0.50, tag: showLevels ? "M1" : "" },
+                            { val: 0.75, tag: showLevels ? "M2" : "" },
+                            { val: 1.00, tag: showLevels ? "M3" : "" }
+                        ];
+                    } else {
+                        quickButtons = [
+                            { val: 1.00, tag: showLevels ? "M1" : "" },
+                            { val: 1.25, tag: showLevels ? "M1" : "" },
+                            { val: 1.50, tag: showLevels ? "M2" : "" },
+                            { val: 1.75, tag: showLevels ? "M3" : "" },
+                            { val: 2.00, tag: showLevels ? "M3" : "" }
+                        ];
+                    }
+
+                    const pillsHtml = quickButtons.map(btn => {
+                        const isSelected = parseFloat(currentVal) === btn.val;
+                        const tagSpan = btn.tag ? `<span class="text-[9px] uppercase px-1 py-0.2 rounded ${isSelected ? 'bg-white/25 text-white' : 'bg-slate-200/80 text-slate-600'} mr-1">${btn.tag}</span>` : "";
+                        return `<button type="button" onclick="setCriterionScore('${item.id}', ${btn.val}, ${item.max})"
+                            class="px-2.5 py-1.5 rounded-lg font-mono-num text-xs font-bold transition flex items-center ${isSelected ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200/80'}">
+                            ${tagSpan}${formatNumberVN(btn.val)}
+                        </button>`;
+                    }).join("");
+
+                    let levelsBoxHtml = "";
+                    if (showLevels && item.levels) {
+                        levelsBoxHtml = `
+                            <details class="mt-2.5 group rounded-xl border border-slate-200/90 bg-slate-50/70" ${isNcbhHs ? 'open' : ''}>
+                                <summary class="px-3 py-2 text-xs font-bold text-indigo-800 cursor-pointer flex items-center justify-between select-none list-none">
+                                    <span class="flex items-center gap-1.5">
+                                        <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        <span>Mô tả chi tiết 3 mức độ đánh giá hoạt động học sinh</span>
+                                    </span>
+                                    <span class="text-[11px] text-slate-500 group-open:rotate-180 transition-transform">▼</span>
+                                </summary>
+                                <div class="px-3 pb-3 pt-1.5 space-y-1.5 text-xs text-slate-700 border-t border-slate-200/70 leading-relaxed">
+                                    <div class="p-2 rounded-lg bg-amber-50/80 border border-amber-200/60"><strong class="text-amber-900">Mức 1 (50%–65% điểm):</strong> ${item.levels.m1.replace(/^Mức 1:\s*/i, '')}</div>
+                                    <div class="p-2 rounded-lg bg-blue-50/80 border border-blue-200/60"><strong class="text-blue-900">Mức 2 (65%–80% điểm):</strong> ${item.levels.m2.replace(/^Mức 2:\s*/i, '')}</div>
+                                    <div class="p-2 rounded-lg bg-emerald-50/80 border border-emerald-200/60"><strong class="text-emerald-900">Mức 3 (80%–100% điểm):</strong> ${item.levels.m3.replace(/^Mức 3:\s*/i, '')}</div>
+                                </div>
+                            </details>
+                        `;
+                    }
+
+                    rowsHtml += `
+                        <div class="p-4 sm:p-5 border-b border-slate-100 last:border-b-0 hover:bg-slate-50/40 transition">
+                            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-start gap-2.5">
+                                        <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-mono-num text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                                        <div class="flex-1">
+                                            <p class="text-sm sm:text-[15px] font-medium text-slate-900 leading-relaxed">${item.wordHtml || item.text}</p>
+                                            ${levelsBoxHtml}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5 pl-8 lg:pl-0 shrink-0">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        ${pillsHtml}
+                                    </div>
+                                    <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 focus-within:border-indigo-600 focus-within:ring-2 focus-within:ring-indigo-100">
+                                        <input type="number" step="0.25" min="0" max="${item.max}"
+                                            id="score_input_${item.id}"
+                                            value="${currentVal}"
+                                            oninput="handleManualScore('${item.id}', this.value, ${item.max})"
+                                            placeholder="0,00"
+                                            class="w-14 text-right font-mono-num font-extrabold text-sm text-indigo-700 outline-none bg-transparent">
+                                        <span class="text-xs font-mono-num text-slate-400 font-semibold">/ ${formatNumberVN(item.max)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                groupCard.innerHTML = `
+                    <div class="${theme.headerBg} px-4 sm:px-5 py-3.5 flex items-center justify-between">
+                        <h3 class="font-extrabold ${theme.titleColor} text-sm sm:text-base tracking-tight">${group.title}</h3>
+                        <span class="text-xs font-mono-num font-bold px-2.5 py-1 rounded-lg border ${theme.badgeStyle}">Tối đa: ${formatNumberVN(group.maxTotal)}đ</span>
+                    </div>
+                    <div>${rowsHtml}</div>
+                `;
+                container.appendChild(groupCard);
+            });
+        }
+
+        function setCriterionScore(id, val, max) {
+            if (state.scores[id] === val) {
+                delete state.scores[id];
+            } else {
+                state.scores[id] = Math.min(Math.max(0, val), max);
+            }
+            renderCriteriaUI();
+            recalculateScores();
+            saveDraftToStorage();
+        }
+
+        function handleManualScore(id, rawVal, max) {
+            if (rawVal === "" || rawVal === null) {
+                delete state.scores[id];
+            } else {
+                let num = parseFloat(rawVal);
+                if (isNaN(num)) num = 0;
+                if (num > max) {
+                    num = max;
+                    const inp = document.getElementById(`score_input_${id}`);
+                    if (inp) inp.value = max;
+                    showToast(`Điểm tối đa của tiêu chí này là ${formatNumberVN(max)} điểm`);
+                }
+                if (num < 0) num = 0;
+                state.scores[id] = num;
+            }
+            recalculateScores();
+            saveDraftToStorage();
+        }
+
+        function recalculateScores() {
+            const isNcbhHs = state.formType === "ncbh_hs";
+            const groups = getActiveCriteriaGroups();
+            let total = 0;
+            const groupSums = { g1: 0, g2: 0, g3: 0 };
+
+            groups.forEach(group => {
+                group.items.forEach(item => {
+                    const v = parseFloat(state.scores[item.id]);
+                    if (!isNaN(v)) {
+                        total += v;
+                        groupSums[group.id] += v;
+                    }
+                });
+            });
+
+            const maxScale = isNcbhHs ? 10.00 : 20.00;
+            const formattedTotal = formatNumberVN(total);
+            const formattedMax = formatNumberVN(maxScale);
+
+            document.getElementById("topScoreBadge").textContent = `${formattedTotal} / ${formattedMax} điểm`;
+
+            if (isNcbhHs) {
+                document.getElementById("subScore3").textContent = `${formatNumberVN(groupSums.g3)} / 10,00`;
+                document.getElementById("barGroup3").style.width = `${Math.min(100, (groupSums.g3 / 10) * 100)}%`;
+            } else {
+                document.getElementById("subScore1").textContent = `${formatNumberVN(groupSums.g1)} / 6,00`;
+                document.getElementById("subScore2").textContent = `${formatNumberVN(groupSums.g2)} / 7,00`;
+                document.getElementById("subScore3").textContent = `${formatNumberVN(groupSums.g3)} / 7,00`;
+                document.getElementById("barGroup1").style.width = `${Math.min(100, (groupSums.g1 / 6) * 100)}%`;
+                document.getElementById("barGroup2").style.width = `${Math.min(100, (groupSums.g2 / 7) * 100)}%`;
+                document.getElementById("barGroup3").style.width = `${Math.min(100, (groupSums.g3 / 7) * 100)}%`;
+            }
+
+            const rank = getRankInfo(total, isNcbhHs);
+            const topRank = document.getElementById("topRankBadge");
+            topRank.textContent = rank.label;
+            topRank.className = `px-2.5 py-1 rounded-lg text-xs font-extrabold ${rank.lightClass}`;
+
+            return { total, formattedTotal, rank };
+        }
+
+        function getRankInfo(total, isNcbhHs = false) {
+            if (isNcbhHs) {
+                if (total >= 8.0) {
+                    return {
+                        label: "Mức 3 (Tốt)",
+                        code: "MUC_3",
+                        lightClass: "bg-emerald-100 text-emerald-800 border border-emerald-300"
+                    };
+                }
+                if (total >= 6.5) {
+                    return {
+                        label: "Mức 2 (Khá)",
+                        code: "MUC_2",
+                        lightClass: "bg-blue-100 text-blue-800 border border-blue-300"
+                    };
+                }
+                if (total >= 5.0) {
+                    return {
+                        label: "Mức 1 (Đạt)",
+                        code: "MUC_1",
+                        lightClass: "bg-amber-100 text-amber-800 border border-amber-300"
+                    };
+                }
+                return {
+                    label: "Chưa đạt Mức 1",
+                    code: "CHUA_DAT",
+                    lightClass: "bg-rose-100 text-rose-800 border border-rose-300"
+                };
+            }
+
+            if (total >= 18.0) {
+                return {
+                    label: "Xếp loại: Giỏi",
+                    code: "GIOI",
+                    lightClass: "bg-emerald-100 text-emerald-800 border border-emerald-300"
+                };
+            }
+            if (total >= 13.5) {
+                return {
+                    label: "Xếp loại: Khá",
+                    code: "KHA",
+                    lightClass: "bg-blue-100 text-blue-800 border border-blue-300"
+                };
+            }
+            if (total >= 10.0) {
+                return {
+                    label: "Xếp loại: Trung bình",
+                    code: "TRUNG_BINH",
+                    lightClass: "bg-amber-100 text-amber-800 border border-amber-300"
+                };
+            }
+            return {
+                label: "Xếp loại: Không đạt",
+                code: "KHONG_DAT",
+                lightClass: "bg-rose-100 text-rose-800 border border-rose-300"
+            };
+        }
+
+        // ==================== NHẬP LIỆU GIỌNG NÓI TIẾNG VIỆT ====================
+        let activeRecognition = null;
+        let activeMicButton = null;
+
+        function toggleVoiceInput(inputId, btnEl) {
+            const target = document.getElementById(inputId);
+            if (!target) return;
+            startSpeechRecognition((transcript) => {
+                target.value = (target.value ? target.value + " " : "") + transcript;
+                handleInput();
+            }, btnEl);
+        }
+
+        function toggleVoiceObs(idx, field, btnEl) {
+            startSpeechRecognition((transcript) => {
+                const cur = state.observations[idx][field] || "";
+                state.observations[idx][field] = (cur ? cur + " " : "") + transcript;
+                renderObservationsUI();
+                saveDraftToStorage();
+            }, btnEl);
+        }
+
+        function startSpeechRecognition(onResultCallback, btnEl) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                showToast("Trình duyệt chưa hỗ trợ nhận diện giọng nói. Hãy dùng Chrome/Safari.");
+                return;
+            }
+            if (activeRecognition) {
+                activeRecognition.stop();
+                if (activeMicButton) activeMicButton.classList.remove("recording-active");
+                if (activeMicButton === btnEl) {
+                    activeRecognition = null;
+                    activeMicButton = null;
+                    return;
+                }
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = "vi-VN";
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            activeRecognition = recognition;
+            activeMicButton = btnEl;
+            if (btnEl) btnEl.classList.add("recording-active");
+            showToast("Đang lắng nghe giọng nói tiếng Việt...");
+
+            recognition.onresult = (event) => {
+                const text = event.results[0][0].transcript;
+                if (text) {
+                    const formatted = text.charAt(0).toUpperCase() + text.slice(1);
+                    onResultCallback(formatted);
+                }
+            };
+            recognition.onerror = () => {
+                showToast("Không nhận được âm thanh, vui lòng thử lại.");
+            };
+            recognition.onend = () => {
+                if (btnEl) btnEl.classList.remove("recording-active");
+                activeRecognition = null;
+                activeMicButton = null;
+            };
+            recognition.start();
+        }
+
+        // ==================== KHO LỊCH SỬ LƯU TRỮ ====================
+        function getHistoryList() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
+            } catch {
+                return [];
+            }
+        }
+
+        function updateHistoryBadge() {
+            const list = getHistoryList();
+            document.getElementById("historyBadge").textContent = list.length;
+        }
+
+        function saveToHistory() {
+            const { formattedTotal, rank } = recalculateScores();
+            const list = getHistoryList();
+            const recordId = state.id || ("rec_" + Date.now());
+            state.id = recordId;
+
+            const entry = {
+                ...JSON.parse(JSON.stringify(state)),
+                savedAt: new Date().toLocaleString("vi-VN"),
+                totalDisplay: formattedTotal,
+                rankLabel: rank.label
+            };
+
+            const existingIdx = list.findIndex(item => item.id === recordId);
+            if (existingIdx >= 0) {
+                list[existingIdx] = entry;
+            } else {
+                list.unshift(entry);
+            }
+
+            localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(list));
+            saveDraftToStorage();
+            updateHistoryBadge();
+            showToast("Đã lưu phiếu dự giờ vào Lịch sử!");
+        }
+
+        function openHistoryDrawer() {
+            const list = getHistoryList();
+            const container = document.getElementById("historyList");
+            if (list.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm">Chưa có phiếu dự giờ nào được lưu.<br>Nhấn nút <strong>Lưu phiếu</strong> trên thanh công cụ để lưu trữ.</div>`;
+            } else {
+                container.innerHTML = list.map((item, idx) => {
+                    let badgeText = "CV 5512";
+                    let badgeCls = "bg-indigo-100 text-indigo-800";
+                    if (item.formType === "5555") {
+                        badgeText = "CV 5555";
+                        badgeCls = "bg-emerald-100 text-emerald-800";
+                    } else if (item.formType === "ncbh_hs") {
+                        badgeText = "NCBH - ĐÁNH GIÁ HS";
+                        badgeCls = "bg-teal-100 text-teal-800";
+                    }
+                    const maxText = item.formType === "ncbh_hs" ? "10,00" : "20,00";
+                    return `
+                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white transition shadow-2xs">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${badgeCls}">${badgeText}</span>
+                                    <span class="text-[11px] text-slate-400">${item.savedAt || ""}</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(item.lessonName || "Chưa đặt tên bài dạy")}</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">GV: <strong>${escapeHtml(item.teacherName || "---")}</strong> • Môn: ${escapeHtml(item.subjectName || "---")} • Lớp: ${escapeHtml(item.className || "---")}</p>
+                            </div>
+                            <span class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-mono-num font-extrabold text-xs shrink-0">${item.totalDisplay || "0,00"}/${maxText}</span>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold text-slate-600">${item.rankLabel || ""}</span>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="loadHistoryItem(${idx})" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Mở phiếu</button>
+                                <button onclick="duplicateHistoryItem(${idx})" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-300">Nhân bản</button>
+                                <button onclick="deleteHistoryItem(${idx})" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `}).join("");
+            }
+            document.getElementById("historyDrawer").classList.remove("hidden");
+        }
+
+        function closeHistoryDrawer() {
+            document.getElementById("historyDrawer").classList.add("hidden");
+        }
+
+        function loadHistoryItem(idx) {
+            const list = getHistoryList();
+            if (!list[idx]) return;
+            state = JSON.parse(JSON.stringify(list[idx]));
+            if (!state.formType) state.formType = "5512";
+            updateFormTypeUI();
+            syncFormFromState();
+            renderObservationsUI();
+            renderCriteriaUI();
+            recalculateScores();
+            saveDraftToStorage();
+            closeHistoryDrawer();
+            showToast("Đã tải lại phiếu dự giờ!");
+        }
+
+        function duplicateHistoryItem(idx) {
+            const list = getHistoryList();
+            if (!list[idx]) return;
+            const clone = JSON.parse(JSON.stringify(list[idx]));
+            clone.id = "rec_" + Date.now();
+            clone.observeDate = new Date().toISOString().slice(0, 10);
+            state = clone;
+            if (!state.formType) state.formType = "5512";
+            updateFormTypeUI();
+            syncFormFromState();
+            renderObservationsUI();
+            renderCriteriaUI();
+            recalculateScores();
+            saveDraftToStorage();
+            closeHistoryDrawer();
+            showToast("Đã nhân bản sang phiếu mới!");
+        }
+
+        function deleteHistoryItem(idx) {
+            const list = getHistoryList();
+            list.splice(idx, 1);
+            localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(list));
+            updateHistoryBadge();
+            openHistoryDrawer();
+            showToast("Đã xóa phiếu khỏi lịch sử.");
+        }
+
+        // ==================== TẠO MỚI & NẠP DỮ LIỆU MẪU ====================
+        function confirmResetForm() {
+            document.getElementById("confirmModal").classList.remove("hidden");
+        }
+        function closeConfirmModal() {
+            document.getElementById("confirmModal").classList.add("hidden");
+        }
+        function executeResetForm() {
+            const keepOrg = state.orgParent;
+            const keepSchool = state.schoolName;
+            const keepObserver = state.observerName || localStorage.getItem(STORAGE_OBSERVER_KEY) || "";
+            const keepFormType = state.formType || "5512";
+
+            state = {
+                id: null,
+                formType: keepFormType,
+                orgParent: keepOrg,
+                schoolName: keepSchool,
+                lessonName: "",
+                subjectName: "",
+                className: "",
+                periodNum: "",
+                observeDate: new Date().toISOString().slice(0, 10),
+                teacherName: "",
+                observerName: keepObserver,
+                lessonReflection: "",
+                scores: {},
+                observations: getDefault5512Observations()
+            };
+
+            updateFormTypeUI();
+            syncFormFromState();
+            renderObservationsUI();
+            renderCriteriaUI();
+            recalculateScores();
+            saveDraftToStorage();
+            closeConfirmModal();
+            switchTab(1);
+            showToast("Đã khởi tạo phiếu dự giờ mới!");
+        }
+
+        function loadSampleDemoData() {
+            const currentMode = state.formType || "5512";
+            state.lessonName = "Bài 10: Định dạng trang chiếu và chèn hình ảnh";
+            state.subjectName = "Tin học";
+            state.className = "7A";
+            state.periodNum = "2";
+            state.observeDate = new Date().toISOString().slice(0, 10);
+            state.teacherName = "Nguyễn Thị Lan Anh";
+            if (!state.observerName) state.observerName = "Trần Văn Minh";
+
+            if (currentMode === "ncbh_hs") {
+                state.scores = {
+                    hs1: 2.25,
+                    hs2: 2.25,
+                    hs3: 2.00,
+                    hs4: 2.25
+                };
+            } else {
+                state.scores = {
+                    c1: 1.00, c2: 1.75, c3: 1.00, c4: 1.75,
+                    c5: 2.00, c6: 1.00, c7: 1.75, c8: 1.75,
+                    c9: 2.00, c10: 1.75, c11: 1.75, c12: 1.00
+                };
+            }
+
+            state.observations = [
+                {
+                    id: "demo_1",
+                    stage: "Hoạt động 1: Khởi động (Mở đầu)",
+                    activity: "- GV trình chiếu 2 trang chiếu mẫu (1 trang chỉ có chữ đơn điệu, 1 trang có màu nền hài hòa và hình ảnh minh họa), đặt câu hỏi so sánh.\n- HS quan sát, thảo luận nhanh và nêu nhận xét về tính trực quan của trang chiếu.",
+                    comment: "- Tình huống khởi động trực quan, sinh động, thu hút 100% học sinh tham gia phát biểu."
+                },
+                {
+                    id: "demo_2",
+                    stage: "Hoạt động 2: Hình thành kiến thức mới",
+                    activity: "- GV chia lớp thành 4 nhóm thực hành trên máy tính, giao phiếu học tập tìm hiểu thao tác chọn mẫu định dạng (Themes) và chèn hình ảnh (Insert Pictures).\n- Đại diện các nhóm thực hiện thao tác mẫu trên máy chiếu và chia sẻ các bước thực hiện.\n- GV nhận xét, chuẩn hóa thao tác và lưu ý nguyên tắc phối màu.",
+                    comment: "- Học sinh hợp tác nhóm tích cực, tự tin thao tác trên máy tính.\n- Giáo viên bao quát lớp tốt, kịp thời hướng dẫn nhóm gặp khó khăn khi căn chỉnh kích thước ảnh."
+                },
+                {
+                    id: "demo_3",
+                    stage: "Hoạt động 3: Luyện tập",
+                    activity: "- GV giao bài tập thực hành: Tạo 2 trang chiếu giới thiệu về cảnh đẹp quê hương Đắc Pring có áp dụng mẫu định dạng và chèn hình ảnh phù hợp.\n- HS hoàn thành sản phẩm trên máy tính, các nhóm nhận xét chéo sản phẩm của nhau theo bảng tiêu chí.",
+                    comment: "- Đa số học sinh hoàn thành sản phẩm đúng thời gian, bố cục trang chiếu cân đối, đẹp mắt."
+                },
+                {
+                    id: "demo_4",
+                    stage: "Hoạt động 4: Vận dụng",
+                    activity: "- GV hướng dẫn HS tiếp tục hoàn thiện bài trình chiếu 4–5 trang giới thiệu nét văn hóa truyền thống địa phương để trình bày vào tiết thực hành sau.",
+                    comment: "- Nhiệm vụ vận dụng gắn với thực tiễn địa phương, phát huy năng lực sáng tạo của học sinh."
+                }
+            ];
+            state.lessonReflection = "Tiết dạy tổ chức đúng tiến trình 4 hoạt động theo Công văn 5512; học sinh hào hứng, chủ động khám phá kiến thức và hoàn thành tốt sản phẩm thực hành.";
+
+            updateFormTypeUI();
+            syncFormFromState();
+            renderObservationsUI();
+            renderCriteriaUI();
+            recalculateScores();
+            saveDraftToStorage();
+            showToast("Đã nạp dữ liệu mẫu chuẩn tiến trình 4 hoạt động 5512!");
+        }
+
+        // ==================== XUẤT FILE WORD CHUẨN THỂ THỨC NGHỊ ĐỊNH 30/2020/NĐ-CP ====================
+        function buildOfficialDocumentHTML() {
+            const { formattedTotal, rank } = recalculateScores();
+            const is5555 = state.formType === "5555";
+            const isNcbhHs = state.formType === "ncbh_hs";
+            const groups = getActiveCriteriaGroups();
+
+            const orgParentText = escapeHtml((state.orgParent || "ỦY BAN NHÂN DÂN XÃ ĐẮC PRING").toUpperCase());
+            const schoolNameText = escapeHtml((state.schoolName || "TRƯỜNG PTNT TIỂU HỌC VÀ THCS ĐẮC PRING").toUpperCase());
+            const lessonText = escapeHtml(state.lessonName || "................................................................................................................");
+            const subjectText = escapeHtml(state.subjectName || "...................................................................");
+            const classText = escapeHtml(state.className || "...................");
+            const periodText = escapeHtml(state.periodNum || ".........");
+            const teacherText = escapeHtml(state.teacherName || "...........................................................................");
+            const observerText = escapeHtml(state.observerName || "...........................................................................");
+
+            let dayStr = "......", monthStr = "......", yearStr = "202...";
+            let fullDateLine = "....................................................";
+            if (state.observeDate && state.observeDate.includes("-")) {
+                const parts = state.observeDate.split("-");
+                yearStr = parts[0];
+                monthStr = parts[1];
+                dayStr = parts[2];
+                fullDateLine = `ngày ${dayStr} tháng ${monthStr} năm ${yearStr}`;
+            }
+
+            // Mẫu đầu trang thống nhất theo Phụ lục I Nghị định 30/2020/NĐ-CP
+            const unifiedOfficialHeaderHtml = `
+                <table style="width: 100%; border-collapse: collapse; border: none; margin-bottom: 12pt;">
+                    <tr>
+                        <td style="width: 44%; text-align: center; vertical-align: top; border: none; padding: 0;">
+                            <div style="font-size: 12pt; font-weight: normal; text-transform: uppercase; line-height: 1.25;">${orgParentText}</div>
+                            <div style="font-size: 12pt; font-weight: bold; text-transform: uppercase; line-height: 1.25; margin-top: 2pt;">${schoolNameText}</div>
+                            <div style="width: 40%; margin: 4pt auto 0 auto; border-bottom: 1pt solid #000000; height: 1pt;"></div>
+                        </td>
+                        <td style="width: 56%; text-align: center; vertical-align: top; border: none; padding: 0;">
+                            <div style="font-size: 12pt; font-weight: bold; text-transform: uppercase; line-height: 1.25; white-space: nowrap;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+                            <div style="display: inline-block; font-size: 13pt; font-weight: bold; line-height: 1.25; margin-top: 2pt; padding-bottom: 3pt; border-bottom: 1pt solid #000000;">Độc lập - Tự do - Hạnh phúc</div>
+                        </td>
+                    </tr>
+                </table>
+            `;
+
+            // Xây dựng bảng tiêu chí đánh giá (Trang 1)
+            let criteriaRowsHtml = "";
+            if (isNcbhHs) {
+                const hsGroup = groups[0];
+                hsGroup.items.forEach((item) => {
+                    const sc = state.scores[item.id];
+                    const scoreStr = (sc !== undefined && sc !== "") ? formatNumberVN(sc) : "";
+                    const levelsWordHtml = item.levels ? `
+                        <div style="margin-top: 4pt; font-size: 10.5pt; line-height: 1.3; color: #111111;">
+                            <div>- ${escapeHtml(item.levels.m1)}</div>
+                            <div>- ${escapeHtml(item.levels.m2)}</div>
+                            <div>- ${escapeHtml(item.levels.m3)}</div>
+                        </div>
+                    ` : "";
+
+                    criteriaRowsHtml += `
+                        <tr>
+                            <td style="border: 0.5pt solid #000000; padding: 5pt 6pt; text-align: left; vertical-align: top; font-size: 11.5pt; line-height: 1.35;">
+                                <div>${item.wordHtml || escapeHtml(item.text)}</div>
+                                ${levelsWordHtml}
+                            </td>
+                            <td style="border: 0.5pt solid #000000; padding: 5pt 4pt; text-align: center; vertical-align: middle; font-size: 11.5pt;">${formatNumberVN(item.max)}</td>
+                            <td style="border: 0.5pt solid #000000; padding: 5pt 4pt; text-align: center; vertical-align: middle; font-size: 11.5pt; font-weight: bold;">${scoreStr}</td>
+                        </tr>
+                    `;
+                });
+            } else {
+                groups.forEach((group) => {
+                    group.items.forEach((item, idx) => {
+                        const sc = state.scores[item.id];
+                        const scoreStr = (sc !== undefined && sc !== "") ? formatNumberVN(sc) : "";
+                        const groupCell = idx === 0
+                            ? `<td rowspan="${group.items.length}" style="border: 0.5pt solid #000000; width: 15%; text-align: center; vertical-align: middle; font-weight: bold; font-size: 11pt; padding: 5pt 4pt; line-height: 1.3;">${group.verticalLabel}</td>`
+                            : "";
+
+                        criteriaRowsHtml += `
+                            <tr>
+                                ${groupCell}
+                                <td style="border: 0.5pt solid #000000; padding: 4pt 6pt; text-align: left; vertical-align: middle; font-size: 11.5pt; line-height: 1.35;">${item.wordHtml || escapeHtml(item.text)}</td>
+                                <td style="border: 0.5pt solid #000000; padding: 4pt 4pt; text-align: center; vertical-align: middle; font-size: 11.5pt;">${formatNumberVN(item.max)}</td>
+                                <td style="border: 0.5pt solid #000000; padding: 4pt 4pt; text-align: center; vertical-align: middle; font-size: 11.5pt; font-weight: bold;">${scoreStr}</td>
+                            </tr>
+                        `;
+                    });
+                });
+            }
+
+            // Bảng Quan sát tiết dạy (Trang 2)
+            let obsRowsHtml = "";
+            const obsList = state.observations && state.observations.length > 0 ? state.observations : getDefault5512Observations();
+            obsList.forEach(obs => {
+                const stageTitle = (obs.stage || "").trim();
+                const actBody = nl2br(escapeHtml(obs.activity || ""));
+                const actHtml = stageTitle
+                    ? `<div style="font-weight: bold; margin-bottom: 2pt;">${escapeHtml(stageTitle)}</div><div>${actBody || "&nbsp;"}</div>`
+                    : (actBody || "&nbsp;");
+                const cmtHtml = nl2br(escapeHtml(obs.comment || "")) || "&nbsp;";
+                obsRowsHtml += `
+                    <tr>
+                        <td style="border: 0.5pt solid #000000; padding: 5pt 6pt; vertical-align: top; width: 52%; font-size: 12pt; line-height: 1.35;">${actHtml}</td>
+                        <td style="border: 0.5pt solid #000000; padding: 5pt 6pt; vertical-align: top; width: 48%; font-size: 12pt; line-height: 1.35;">${cmtHtml}</td>
+                    </tr>
+                `;
+            });
+
+            const minEmptyRows = Math.max(0, 5 - obsList.length);
+            for (let i = 0; i < minEmptyRows; i++) {
+                obsRowsHtml += `
+                    <tr>
+                        <td style="border: 0.5pt solid #000000; padding: 6pt; height: 22pt;">&nbsp;</td>
+                        <td style="border: 0.5pt solid #000000; padding: 6pt; height: 22pt;">&nbsp;</td>
+                    </tr>
+                `;
+            }
+
+            // Phần tiêu đề & hướng dẫn Trang 1 theo từng mẫu phiếu
+            let page1HeaderTitleHtml = "";
+            let tableHeadHtml = "";
+            let totalRowHtml = "";
+            let rankingFooterHtml = "";
+
+            if (isNcbhHs) {
+                page1HeaderTitleHtml = `
+                    <div style="text-align: center; margin-bottom: 10pt;">
+                        <div style="font-size: 13pt; font-weight: bold;">PHIẾU ĐÁNH GIÁ HOẠT ĐỘNG HỌC CỦA HỌC SINH</div>
+                        <div style="font-size: 12pt; font-style: italic; margin-top: 2pt;">(Sinh hoạt chuyên môn dựa trên nghiên cứu bài học theo Công văn số 5555/BGDĐT-GDTrH)</div>
+                    </div>
+                `;
+                tableHeadHtml = `
+                    <thead>
+                        <tr>
+                            <th style="border: 0.5pt solid #000000; width: 72%; padding: 5pt; text-align: center; font-weight: bold; font-size: 12pt;">Tiêu chí và mức độ đánh giá hoạt động của học sinh</th>
+                            <th style="border: 0.5pt solid #000000; width: 14%; padding: 5pt 4pt; text-align: center; font-weight: bold; font-size: 12pt;">Điểm tối đa</th>
+                            <th style="border: 0.5pt solid #000000; width: 14%; padding: 5pt 4pt; text-align: center; font-weight: bold; font-size: 12pt;">Điểm đánh giá</th>
+                        </tr>
+                    </thead>
+                `;
+                totalRowHtml = `
+                    <tr>
+                        <td style="border: 0.5pt solid #000000; padding: 5pt 8pt; text-align: right; font-weight: bold; font-size: 12pt;">Tổng điểm</td>
+                        <td style="border: 0.5pt solid #000000; padding: 5pt 4pt; text-align: center; font-weight: bold; font-size: 12pt;">10,00</td>
+                        <td style="border: 0.5pt solid #000000; padding: 5pt 4pt; text-align: center; font-weight: bold; font-size: 12pt;">${formattedTotal}</td>
+                    </tr>
+                `;
+                rankingFooterHtml = `
+                    <div style="font-weight: bold; font-style: italic; margin-bottom: 2pt;">Đánh giá mức độ hoạt động học của học sinh:</div>
+                    <div style="font-style: italic; ${rank.code === 'MUC_3' ? 'font-weight: bold; text-decoration: underline;' : ''}">- Đạt Mức 3 (80% – 100% điểm tối đa): tổng điểm đạt từ 8,00 đến 10,00 điểm;</div>
+                    <div style="font-style: italic; ${rank.code === 'MUC_2' ? 'font-weight: bold; text-decoration: underline;' : ''}">- Đạt Mức 2 (65% – 80% điểm tối đa): tổng điểm đạt từ 6,50 đến dưới 8,00 điểm;</div>
+                    <div style="font-style: italic; ${rank.code === 'MUC_1' ? 'font-weight: bold; text-decoration: underline;' : ''}">- Đạt Mức 1 (50% – 65% điểm tối đa): tổng điểm đạt từ 5,00 đến dưới 6,50 điểm;</div>
+                    <div style="font-style: italic; ${rank.code === 'CHUA_DAT' ? 'font-weight: bold; text-decoration: underline;' : ''}">- Chưa đạt Mức 1: tổng điểm dưới 5,00 điểm.</div>
+                `;
+            } else if (is5555) {
+                page1HeaderTitleHtml = `
+                    <div style="text-align: center; margin-bottom: 10pt;">
+                        <div style="font-size: 13pt; font-weight: bold;">PHIẾU ĐÁNH GIÁ BÀI DẠY</div>
+                        <div style="font-size: 12pt; font-style: italic; margin-top: 2pt;">(Kèm theo Công văn số 5555/BGDĐT-GDTrH ngày 08 tháng 10 năm 2014 của Bộ GDĐT)</div>
+                    </div>
+                `;
+                tableHeadHtml = `
+                    <thead>
+                        <tr>
+                            <th style="border: 0.5pt solid #000000; width: 15%; padding: 5pt 4pt; text-align: center; font-weight: bold; font-size: 12pt;">Nội dung</th>
+                            <th style="border: 0.5pt solid #000000; width: 59%; padding: 5pt; text-align: center; font-weight: bold; font-size: 12pt;">Tiêu chí</th>
+                            <th style="border: 0.5pt solid #000000; width: 13%; padding: 5pt 4pt; text-align: center; font-weight: bold; font-size: 12pt;">Điểm tối đa</th>
+                            <th style="border: 0.5pt solid #000000; width: 13%; padding: 5pt 4pt; text-align: center; font-weight: bold; font-size: 12pt;">Điểm đánh giá</th>
+                        </tr>
+                    </thead>
+                `;
+                totalRowHtml = `
+                    <tr>
+                        <td colspan="2" style="border: 0.5pt solid #000000; padding: 5pt 8pt; text-align: right; font-weight: bold; font-size: 12pt;">Tổng điểm</td>
+                        <td style="border: 0.5pt solid #000000; padding: 5pt 4pt; text-align: center; font-weight: bold; font-size: 12pt;">20,00</td>
+                        <td style="border: 0.5pt solid #000000; padding: 5pt 4pt; text-align: center; font-weight: bold; font-size: 12pt;">${formattedTotal}</td>
+                    </tr>
+                `;
+                rankingFooterHtml = `
+                    <div style="font-weight: bold; font-style: italic; margin-bottom: 2pt;">Hướng dẫn cho điểm & Xếp loại bài dạy (CV 5555):</div>
+                    <div style="font-style: italic;">Đạt mức 1: 50-65% điểm tối đa; Mức 2: 65-80%; Mức 3: 80-100% (bội số 0,25).</div>
+                    <div style="font-style: italic; ${rank.code === 'GIOI' ? 'font-weight: bold; text-decoration: underline;' : ''}">Giỏi: tổng điểm đạt từ 18 điểm đến 20 điểm;</div>
+                    <div style="font-style: italic; ${rank.code === 'KHA' ? 'font-weight: bold; text-decoration: underline;' : ''}">Khá: tổng điểm đạt từ 13,5 điểm đến dưới 18 điểm;</div>
+                    <div style="font-style: italic; ${rank.code === 'TRUNG_BINH' ? 'font-weight: bold; text-decoration: underline;' : ''}">Trung bình: tổng điểm đạt từ 10 điểm đến dưới 13,5 điểm;</div>
+                    <div style="font-style: italic; ${rank.code === 'KHONG_DAT' ? 'font-weight: bold; text-decoration: underline;' : ''}">Không đạt: tổng điểm dưới 10 điểm.</div>
+                `;
+            } else {
+                page1HeaderTitleHtml = `
+                    <div style="text-align: center; margin-bottom: 10pt;">
+                        <div style="font-size: 13pt; font-weight: bold;">Phụ lục V</div>
+                        <div style="font-size: 13pt; font-weight: bold; margin-top: 2pt;">PHIẾU ĐÁNH GIÁ BÀI DẠY</div>
+                        <div style="font-size: 12pt; font-style: italic; margin-top: 2pt;">(Kèm theo Công văn số 5512/BGDĐT-GDTrH ngày 18 tháng 12 năm 2020 của Bộ GDĐT)</div>
+                    </div>
+                `;
+                tableHeadHtml = `
+                    <thead>
+                        <tr>
+                            <th style="border: 0.5pt solid #000000; width: 15%; padding: 5pt 4pt; text-align: center; font-weight: bold; font-size: 12pt;">Nội dung</th>
+                            <th style="border: 0.5pt solid #000000; width: 59%; padding: 5pt; text-align: center; font-weight: bold; font-size: 12pt;">Tiêu chí</th>
+                            <th style="border: 0.5pt solid #000000; width: 13%; padding: 5pt 4pt; text-align: center; font-weight: bold; font-size: 12pt;">Điểm tối đa</th>
+                            <th style="border: 0.5pt solid #000000; width: 13%; padding: 5pt 4pt; text-align: center; font-weight: bold; font-size: 12pt;">Điểm đánh giá</th>
+                        </tr>
+                    </thead>
+                `;
+                totalRowHtml = `
+                    <tr>
+                        <td colspan="2" style="border: 0.5pt solid #000000; padding: 5pt 8pt; text-align: right; font-weight: bold; font-size: 12pt;">Tổng điểm</td>
+                        <td style="border: 0.5pt solid #000000; padding: 5pt 4pt; text-align: center; font-weight: bold; font-size: 12pt;">20,00</td>
+                        <td style="border: 0.5pt solid #000000; padding: 5pt 4pt; text-align: center; font-weight: bold; font-size: 12pt;">${formattedTotal}</td>
+                    </tr>
+                `;
+                rankingFooterHtml = `
+                    <div style="font-weight: bold; font-style: italic; margin-bottom: 2pt;">Xếp loại bài dạy:</div>
+                    <div style="font-style: italic; ${rank.code === 'GIOI' ? 'font-weight: bold; text-decoration: underline;' : ''}">Giỏi: tổng điểm đạt từ 18 điểm đến 20 điểm</div>
+                    <div style="font-style: italic; ${rank.code === 'KHA' ? 'font-weight: bold; text-decoration: underline;' : ''}">Khá: tổng điểm đạt từ 13,5 điểm đến dưới 18 điểm;</div>
+                    <div style="font-style: italic; ${rank.code === 'TRUNG_BINH' ? 'font-weight: bold; text-decoration: underline;' : ''}">Trung bình: tổng điểm đạt từ 10 điểm đến dưới 13,5 điểm;</div>
+                    <div style="font-style: italic; ${rank.code === 'KHONG_DAT' ? 'font-weight: bold; text-decoration: underline;' : ''}">Không đạt: tổng điểm dưới 10 điểm.</div>
+                `;
+            }
+
+            const reflectionWordBlock = (state.lessonReflection && state.lessonReflection.trim()) ? `
+                <div style="margin-top: 10pt; font-size: 12pt; line-height: 1.4;">
+                    <div style="font-weight: bold;">Nhận xét, phân tích & rút kinh nghiệm bài học:</div>
+                    <div style="margin-top: 2pt; text-align: justify;">${nl2br(escapeHtml(state.lessonReflection.trim()))}</div>
+                </div>
+            ` : "";
+
+            return `
+                <div style="font-family: 'Times New Roman', Times, serif; color: #000000; font-size: 13pt; line-height: 1.35;">
+                    <!-- ==================== TRANG 1: PHIẾU ĐÁNH GIÁ ==================== -->
+                    ${unifiedOfficialHeaderHtml}
+                    ${page1HeaderTitleHtml}
+
+                    <div style="margin-bottom: 10pt; font-size: 13pt; line-height: 1.45;">
+                        <div>Tên bài dạy: <strong>${lessonText}</strong></div>
+                        <div>Môn học/Hoạt động giáo dục: ${subjectText}</div>
+                        <div>Lớp: ${classText}; Tiết: ${periodText}; ${fullDateLine}</div>
+                        <div style="text-align: center; font-size: 12.5pt; margin-top: 2pt;">Họ và tên giáo viên thực hiện: <strong>${teacherText}</strong></div>
+                    </div>
+
+                    <table style="width: 100%; border-collapse: collapse; border: 0.5pt solid #000000;">
+                        ${tableHeadHtml}
+                        <tbody>
+                            ${criteriaRowsHtml}
+                            ${totalRowHtml}
+                        </tbody>
+                    </table>
+
+                    <table style="width: 100%; border-collapse: collapse; border: none; margin-top: 10pt;">
+                        <tr>
+                            <td style="width: 58%; vertical-align: top; border: none; font-size: 11.5pt; line-height: 1.35; padding-right: 8pt;">
+                                ${rankingFooterHtml}
+                            </td>
+                            <td style="width: 42%; vertical-align: top; border: none; text-align: center; font-size: 13pt;">
+                                <div style="font-weight: bold;">Người đánh giá</div>
+                                <div style="font-style: italic; font-size: 12pt;">(Ký và ghi rõ họ tên)</div>
+                                <div style="margin-top: 42pt; font-weight: bold;">${escapeHtml(state.observerName || "")}</div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- NGẮT TRANG SANG PHIẾU QUAN SÁT TIẾT DẠY -->
+                    <br clear="all" style="page-break-before: always; mso-break-type: page-break;" />
+
+                    <!-- ==================== TRANG 2: PHIẾU QUAN SÁT TIẾT DẠY Ở BẬC TRUNG HỌC ==================== -->
+                    ${unifiedOfficialHeaderHtml}
+
+                    <div style="text-align: center; margin-bottom: 10pt;">
+                        <div style="font-size: 13.5pt; font-weight: bold; text-transform: uppercase;">PHIẾU QUAN SÁT TIẾT DẠY Ở BẬC TRUNG HỌC</div>
+                    </div>
+
+                    <div style="margin-bottom: 10pt; font-size: 13pt; line-height: 1.45;">
+                        <div>Họ và tên người dạy: <strong>${teacherText}</strong></div>
+                        <div>Tên bài dạy: <strong>${lessonText}</strong> &nbsp;&nbsp;Môn: ${subjectText}</div>
+                        <div>Lớp dạy: ${classText} &nbsp;&nbsp;&nbsp;Tiết: ${periodText} &nbsp;&nbsp;&nbsp;Ngày: ${dayStr} / ${monthStr} / ${yearStr}</div>
+                        <div>Họ và tên người dự: <strong>${observerText}</strong></div>
+                    </div>
+
+                    <table style="width: 100%; border-collapse: collapse; border: 0.5pt solid #000000;">
+                        <thead>
+                            <tr>
+                                <th style="border: 0.5pt solid #000000; width: 52%; padding: 6pt; text-align: center; font-weight: bold; font-size: 12.5pt;">Hoạt động dạy, học theo tiến trình</th>
+                                <th style="border: 0.5pt solid #000000; width: 48%; padding: 6pt; text-align: center; font-weight: bold; font-size: 12.5pt;">Nhận xét</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${obsRowsHtml}
+                        </tbody>
+                    </table>
+
+                    ${reflectionWordBlock}
+
+                    <table style="width: 100%; border-collapse: collapse; border: none; margin-top: 14pt;">
+                        <tr>
+                            <td style="width: 50%; text-align: center; vertical-align: top; border: none; font-size: 13pt;">
+                                <div style="font-weight: bold;">Người dạy</div>
+                                <div style="font-style: italic; font-size: 12pt;">(Ký và ghi rõ họ tên)</div>
+                                <div style="margin-top: 42pt; font-weight: bold;">${escapeHtml(state.teacherName || "")}</div>
+                            </td>
+                            <td style="width: 50%; text-align: center; vertical-align: top; border: none; font-size: 13pt;">
+                                <div style="font-weight: bold;">Người dự giờ</div>
+                                <div style="font-style: italic; font-size: 12pt;">(Ký và ghi rõ họ tên)</div>
+                                <div style="margin-top: 42pt; font-weight: bold;">${escapeHtml(state.observerName || "")}</div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            `;
+        }
+
+        function openPreviewModal() {
+            const titleEl = document.getElementById("previewModalTitle");
+            if (titleEl) {
+                if (state.formType === "5555") titleEl.textContent = "Xem trước bản xuất Word (CV 5555 • Nghị định 30/2020/NĐ-CP)";
+                else if (state.formType === "ncbh_hs") titleEl.textContent = "Xem trước bản xuất Word (NCBH - Chỉ đánh giá HS)";
+                else titleEl.textContent = "Xem trước bản xuất Word (CV 5512 • Nghị định 30/2020/NĐ-CP)";
+            }
+            document.getElementById("previewContent").innerHTML = buildOfficialDocumentHTML();
+            document.getElementById("previewModal").classList.remove("hidden");
+        }
+
+        function closePreviewModal() {
+            document.getElementById("previewModal").classList.add("hidden");
+        }
+
+        function exportToWord() {
+            const contentHtml = buildOfficialDocumentHTML();
+            const wordDocument = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office'
+                      xmlns:w='urn:schemas-microsoft-com:office:word'
+                      xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset="utf-8">
+                    <title>Phiếu dự giờ - Nghị định 30/2020/NĐ-CP</title>
+                    <!--[if gte mso 9]>
+                    <xml>
+                        <w:WordDocument>
+                            <w:View>Print</w:View>
+                            <w:Zoom>100</w:Zoom>
+                            <w:DoNotOptimizeForBrowser/>
+                        </w:WordDocument>
+                    </xml>
+                    <![endif]-->
+                    <style>
+                        @page WordSection1 {
+                            size: 21.0cm 29.7cm;
+                            margin: 2.0cm 1.5cm 2.0cm 3.0cm;
+                            mso-header-margin: 1.0cm;
+                            mso-footer-margin: 1.0cm;
+                            mso-paper-source: 0;
+                        }
+                        div.WordSection1 {
+                            page: WordSection1;
+                        }
+                        body {
+                            font-family: "Times New Roman", Times, serif;
+                            font-size: 13pt;
+                            color: #000000;
+                        }
+                        table {
+                            border-collapse: collapse;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="WordSection1">
+                        ${contentHtml}
+                    </div>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', wordDocument], { type: 'application/msword;charset=utf-8' });
+            const safeSubject = sanitizeFileName(state.subjectName || "MonHoc");
+            const safeTeacher = sanitizeFileName(state.teacherName || "GiaoVien");
+            const safeDate = state.observeDate || new Date().toISOString().slice(0, 10);
+            let modePrefix = "PhieuDuGio_5512";
+            if (state.formType === "5555") modePrefix = "PhieuDanhGia_5555";
+            else if (state.formType === "ncbh_hs") modePrefix = "PhieuDanhGiaHS_NCBH";
+            const fileName = `${modePrefix}_${safeSubject}_${safeTeacher}_${safeDate}.doc`;
+
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+            showToast("Đã xuất thành công tệp Word chuẩn Nghị định 30/2020!");
+        }
+
+        // ==================== TIỆN ÍCH ĐỊNH DẠNG ====================
+        function formatNumberVN(num) {
+            if (num === "" || num === null || num === undefined || isNaN(num)) return "0,00";
+            return Number(num).toFixed(2).replace(".", ",");
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function escapeAttr(str) {
+            return escapeHtml(str).replace(/'/g, "&#39;");
+        }
+
+        function nl2br(str) {
+            return String(str).replace(/\r?\n/g, "<br>");
+        }
+
+        function sanitizeFileName(str) {
+            return str
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/đ/g, "d").replace(/Đ/g, "D")
+                .replace(/[^a-zA-Z0-9]/g, "_")
+                .replace(/_+/g, "_")
+                .replace(/^_|_$/g, "");
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById("toastBox");
+            const msgEl = document.getElementById("toastMessage");
+            if (!box || !msgEl) return;
+            msgEl.textContent = msg;
+            box.classList.remove("opacity-0", "translate-y-[-10px]");
+            box.classList.add("opacity-100", "translate-y-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add("opacity-0", "translate-y-[-10px]");
+                box.classList.remove("opacity-100", "translate-y-0");
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
